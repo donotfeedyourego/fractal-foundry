@@ -53,10 +53,10 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <div className="flex-1 min-w-0">
         {/* Mobile top bar */}
-        <div className="md:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-bg/85 backdrop-blur border-b border-line">
+        <div className="md:hidden sticky top-0 z-30 flex items-center justify-between h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] px-4 bg-bg/85 backdrop-blur border-b border-line">
           <Wordmark />
         </div>
-        <main id="main" className="px-4 md:px-8 lg:px-12 pt-6 pb-40 md:pb-28 max-w-6xl mx-auto">{children}</main>
+        <main id="main" className="px-4 md:px-8 lg:px-12 pt-6 pb-[calc(10rem+env(safe-area-inset-bottom))] md:pb-28 max-w-6xl mx-auto">{children}</main>
       </div>
 
       <MiniPlayer />

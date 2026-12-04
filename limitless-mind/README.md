@@ -93,6 +93,21 @@ It's a static site after `npm run build`; deploy `dist/` anywhere.
 - **Netlify / Vercel:** build command `npm run build`, publish directory `dist`, root `limitless-mind`,
   and set the two `VITE_SUPABASE_*` environment variables.
 
+## Install on your phone
+
+The app is an installable web app (PWA): home-screen icon, full screen, works offline. All 60
+lessons, 13 sessions, journal, goals and calculators keep working with no connection, and your data
+stays on the device.
+
+1. Open the hosted link (for example `https://<user>.github.io/fractal-foundry/limitless/`).
+2. **iPhone / iPad:** in **Safari**, tap **Share → Add to Home Screen**.
+   **Android:** in **Chrome**, tap **Install app** on the in-app card, or **⋮ → Install app**.
+3. Open it from the new icon.
+
+Each device keeps its own data in Local mode. To share data between phone and computer, set up
+Supabase (Cloud mode) and sign in on both. To publish to Google Play later, paste the hosted URL
+into pwabuilder.com.
+
 ## Project structure
 
 ```

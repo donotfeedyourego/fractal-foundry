@@ -11,6 +11,7 @@ import { STATEMENTS } from '../content/programmes';
 import { cx, fmtDate, streak, today, addDays } from '../lib/util';
 import { goalProgress, isOverdue } from '../lib/goals';
 import { player } from '../lib/player';
+import { InstallCard } from '../components/InstallCard';
 
 const OBJ_TO_SESSION: Record<string, string> = {
   'Sharper focus': 'concentration', 'Learn new subjects': 'memory', 'Financial confidence': 'financial-confidence', 'Build a business': 'entrepreneur',
@@ -80,6 +81,8 @@ export default function Home() {
           )}
         </div>
       </header>
+
+      <InstallCard />
 
       <div className="grid md:grid-cols-3 gap-4">
         <Card className="md:col-span-2">

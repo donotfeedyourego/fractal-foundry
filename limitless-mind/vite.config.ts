@@ -6,6 +6,6 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { outDir: 'dist', chunkSizeWarningLimit: 1200 },
+  build: { outDir: 'dist', chunkSizeWarningLimit: 1200, manifest: 'asset-manifest.json' },
   test: { environment: 'jsdom', include: ['src/**/*.test.ts'] },
 });

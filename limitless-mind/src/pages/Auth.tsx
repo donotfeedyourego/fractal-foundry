@@ -31,7 +31,7 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2">
+    <div className="min-h-screen grid lg:grid-cols-2 pt-[env(safe-area-inset-top)]">
       <div className="hidden lg:flex flex-col justify-between p-12 border-r border-line relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(var(--gold)) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
         <div className="relative text-[11px] tracking-[0.35em] text-muted">THE LIMITLESS MIND</div>

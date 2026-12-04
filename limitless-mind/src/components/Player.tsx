@@ -10,7 +10,7 @@ export function MiniPlayer() {
   const p = usePlayer();
   if (!p.session) return null;
   return (
-    <div className="fixed z-40 inset-x-2 bottom-[68px] md:bottom-4 md:left-auto md:right-6 md:w-[380px] card p-3 flex items-center gap-3 shadow-2xl fade-in">
+    <div className="fixed z-40 inset-x-2 bottom-[calc(68px+env(safe-area-inset-bottom))] md:bottom-4 md:left-auto md:right-6 md:w-[380px] card p-3 flex items-center gap-3 shadow-2xl fade-in">
       <Visualiser small />
       <Link to={`/hypnosis/session/${p.session.id}`} className="flex-1 min-w-0">
         <div className="text-sm font-medium truncate">{p.session.title}</div>

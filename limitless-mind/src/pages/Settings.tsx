@@ -7,6 +7,7 @@ import { aiStatus, askAI } from '../lib/ai';
 import { Badge, Button, Card, Field, Notice, PageHeader, SectionTitle, Toggle } from '../components/ui';
 import { download, today } from '../lib/util';
 import { isCloudConfigured } from '../lib/supabase';
+import { InstallCard } from '../components/InstallCard';
 
 export default function Settings() {
   const auth = useAuth(); const { prefs, update } = usePrefs();
@@ -37,6 +38,11 @@ export default function Settings() {
           <Field label={`Preferred session length: ${prefs.session_length} min`}><input type="range" min={5} max={45} step={5} value={prefs.session_length} onChange={(e) => update({ session_length: +e.target.value })} /></Field>
         </div>
         <Button variant="ghost" size="sm" onClick={() => update({ onboarded: false })}>Redo onboarding questions</Button>
+      </Card>
+
+      <Card className="space-y-3">
+        <SectionTitle>App on this device</SectionTitle>
+        <InstallCard always />
       </Card>
 
       <Card className="space-y-3">
