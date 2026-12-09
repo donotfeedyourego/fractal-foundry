@@ -4,6 +4,7 @@ import autoTable, { type RowInput } from "jspdf-autotable";
 import { customerStatement, docTotals, lineTotal, type StatementLine } from "./calc";
 import { fmtDate, fmtDateTime, fmtQty, money } from "./format";
 import { imageSize } from "./files";
+import { LITE } from "./deploy";
 import type { Customer, Invoice, Job, Payment, Quote, Settings, Vehicle } from "./types";
 
 const NAVY: [number, number, number] = [15, 27, 51];
@@ -279,7 +280,7 @@ export async function invoicePdf(inv: Invoice, c: Customer | undefined, b: Brand
     ["Invoice no.", inv.invoice_number],
     ["Date", fmtDate(inv.issue_date)],
     ["Due date", fmtDate(inv.due_date)],
-    ...(jobNumber ? ([["Job no.", jobNumber]] as [string, string][]) : []),
+    ...(jobNumber && !LITE ? ([["Job no.", jobNumber]] as [string, string][]) : []),
     ...(inv.po_number ? ([["Order no.", inv.po_number]] as [string, string][]) : []),
   ]);
   if (inv.cancelled) {
