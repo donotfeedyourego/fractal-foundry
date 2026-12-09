@@ -12,7 +12,7 @@ import { useBizData, useSettings, useToday } from "@/lib/hooks";
 import { fmtDate, fmtDateTime } from "@/lib/format";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
-import { BASE_PATH, DEMO, LITE } from "@/lib/deploy";
+import { BASE_PATH, BRANDED, DEMO, LITE } from "@/lib/deploy";
 import { ensureDemo, resetDemo } from "@/lib/demo";
 import { NAV_SECTIONS, QUICK_ACTIONS, inEdition, isActivePath, type BadgeKey, type NavItem } from "@/lib/navigation";
 import { buildActivity, buildAlerts as buildAllAlerts, isActiveJob, markAlertsSeen, seenAlerts, type Alert, type BizData } from "@/lib/insights";
@@ -107,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (!checked || !session) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="h-12 w-12 animate-pulse rounded-full bg-[radial-gradient(circle_at_30%_25%,#ffb27a,#e8692a_55%,#b9461a)] shadow-[0_8px_30px_-6px_rgba(232,105,42,0.6)]" />
+        <div className="h-12 w-12 animate-pulse rounded-full bg-[linear-gradient(180deg,var(--accent-from),var(--accent-to))] shadow-[0_8px_30px_-6px_var(--accent-glow)]" />
       </div>
     );
   }
@@ -200,11 +200,19 @@ function Workspace({ session, path, children }: { session: AppSession; path: str
 }
 
 // ------------------------------------------------------------------ sidebar
-const SIDEBAR_BG: Record<Theme, string> = {
-  night:
-    "linear-gradient(180deg, rgba(74,64,58,0.62) 0%, rgba(46,39,35,0.62) 38%, rgba(58,44,36,0.6) 62%, rgba(150,94,54,0.55) 88%, rgba(184,118,68,0.58) 100%)",
-  day: "linear-gradient(180deg, rgba(255,252,247,0.72) 0%, rgba(250,242,232,0.7) 55%, rgba(240,206,168,0.66) 100%)",
-};
+const SIDEBAR_BG: Record<Theme, string> = BRANDED
+  ? {
+      // Prosperous Initiative Minds: black with a gold glow at the foot, like the logo.
+      night:
+        "linear-gradient(180deg, rgba(40,40,44,0.66) 0%, rgba(24,24,27,0.68) 45%, rgba(30,28,22,0.66) 72%, rgba(120,92,24,0.5) 92%, rgba(170,128,30,0.52) 100%)",
+      day: "linear-gradient(180deg, rgba(255,255,253,0.74) 0%, rgba(248,246,240,0.72) 55%, rgba(236,220,170,0.66) 100%)",
+    }
+  : {
+      night:
+        "linear-gradient(180deg, rgba(74,64,58,0.62) 0%, rgba(46,39,35,0.62) 38%, rgba(58,44,36,0.6) 62%, rgba(150,94,54,0.55) 88%, rgba(184,118,68,0.58) 100%)",
+      day: "linear-gradient(180deg, rgba(255,252,247,0.72) 0%, rgba(250,242,232,0.7) 55%, rgba(240,206,168,0.66) 100%)",
+    };
+const SIDEBAR_GLOW = BRANDED ? "214,166,40" : "231,150,80";
 
 function useThemeValue(): Theme {
   const [t, setT] = useState<Theme>("night");
@@ -242,7 +250,10 @@ function Sidebar({
   const theme = useThemeValue();
   const router = useRouter();
   const [q, setQ] = useState("");
-  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  // Folded sections start closed unless you are on one of their pages.
+  const [closed, setClosed] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(NAV_SECTIONS.filter((s) => s.folded && !s.items.some((i) => isActivePath(path, i))).map((s) => [s.title, true])),
+  );
   const [projectsOpen, setProjectsOpen] = useState(true);
   // Labels hide when compact, or (for the responsive variant) below lg.
   const label = compact ? "hidden" : responsiveCompact ? "hidden lg:block" : "";
@@ -255,11 +266,11 @@ function Sidebar({
       className="glow-edge relative flex h-full flex-col rounded-[2.5rem] border text-ink"
       style={{
         background: SIDEBAR_BG[theme],
-        borderColor: theme === "night" ? "rgba(255,236,212,0.18)" : "rgba(150,110,60,0.18)",
+        borderColor: theme === "night" ? (BRANDED ? "rgba(232,205,130,0.16)" : "rgba(255,236,212,0.18)") : "rgba(150,110,60,0.18)",
         boxShadow:
           theme === "night"
-            ? "inset 0 1px 0 rgba(255,244,228,0.14), inset 0 -40px 60px -30px rgba(231,150,80,0.35), 0 30px 60px -20px rgba(0,0,0,0.7)"
-            : "inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -40px 60px -30px rgba(231,150,80,0.25), 0 30px 60px -24px rgba(80,50,20,0.3)",
+            ? `inset 0 1px 0 rgba(255,244,228,0.14), inset 0 -40px 60px -30px rgba(${SIDEBAR_GLOW},0.35), 0 30px 60px -20px rgba(0,0,0,0.7)`
+            : `inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -40px 60px -30px rgba(${SIDEBAR_GLOW},0.25), 0 30px 60px -24px rgba(80,50,20,0.3)`,
         backdropFilter: "blur(30px) saturate(150%)",
         WebkitBackdropFilter: "blur(30px) saturate(150%)",
       }}
@@ -633,8 +644,8 @@ function TopBar({ session, path, onMenu, onQuick }: { session: AppSession; path:
           type="button"
           onClick={onQuick}
           aria-label="Quick add"
-          className="press hidden h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white md:flex"
-          style={{ background: "linear-gradient(180deg,#ec9a55,#d26b2c)", boxShadow: "0 8px 20px -8px rgba(223,122,55,0.7), inset 0 1px 0 rgba(255,255,255,0.25)" }}
+          className="press hidden h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[var(--accent-ink)] md:flex"
+          style={{ background: "linear-gradient(180deg,var(--accent-from),var(--accent-to))", boxShadow: "0 8px 20px -8px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.25)" }}
         >
           <Icon name="plus" className="h-4 w-4" strokeWidth={2.4} /> New
         </button>
@@ -750,8 +761,8 @@ function BottomNav({ path, session, onMenu, onQuick }: { path: string; session: 
           type="button"
           onClick={onQuick}
           aria-label="Quick add"
-          className="press mx-1 flex h-14 w-14 shrink-0 -translate-y-3 items-center justify-center rounded-full text-white"
-          style={{ background: "radial-gradient(circle at 35% 30%, #ffad72, #e0692c 60%, #b84a1c)", boxShadow: "0 12px 28px -8px rgba(224,105,44,0.8), inset 0 1px 1px rgba(255,255,255,0.4)" }}
+          className="press mx-1 flex h-14 w-14 shrink-0 -translate-y-3 items-center justify-center rounded-full text-[var(--accent-ink)]"
+          style={{ background: "radial-gradient(circle at 35% 30%, var(--accent-from), var(--accent-to) 75%)", boxShadow: "0 12px 28px -8px var(--accent-glow), inset 0 1px 1px rgba(255,255,255,0.4)" }}
         >
           <Icon name="plus" className="h-6 w-6" strokeWidth={2.4} />
         </button>
@@ -816,7 +827,7 @@ function NotInLite() {
         <Link href="/" className="press rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold text-ink">
           Back home
         </Link>
-        <Link href="/settings/#plan" className="press rounded-2xl px-4 py-3 text-sm font-semibold text-white" style={{ background: "linear-gradient(180deg,#ec9a55,#d26b2c)" }}>
+        <Link href="/settings/#plan" className="press rounded-2xl px-4 py-3 text-sm font-semibold text-[var(--accent-ink)]" style={{ background: "linear-gradient(180deg,var(--accent-from),var(--accent-to))" }}>
           About upgrading
         </Link>
       </div>

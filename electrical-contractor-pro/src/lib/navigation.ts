@@ -18,46 +18,40 @@ export interface NavItem {
 export interface NavSection {
   title: string;
   items: NavItem[];
+  /** Starts folded in the menu (opens by itself when you are on one of its pages). */
+  folded?: boolean;
 }
 
+/** Everyday work up front; the rest folded away under "More tools" so the menu stays simple. */
 const FULL_SECTIONS: NavSection[] = [
   {
-    title: "Main",
+    title: "Everyday",
     items: [
-      { href: "/", label: "Dashboard", icon: "grid" },
-      { href: "/activity/", label: "Activity", icon: "activity", badge: "activity" },
-      { href: "/jobs/", label: "Jobs & Work Orders", icon: "jobs", badge: "today" },
+      { href: "/", label: "Home", icon: "grid" },
+      { href: "/jobs/", label: "Jobs", icon: "jobs", badge: "today", also: ["/projects/"] },
       { href: "/schedule/", label: "Schedule", icon: "calendar", dot: "today" },
       { href: "/customers/", label: "Clients", icon: "users", need: "customers", also: ["/vehicles/"] },
-      { href: "/sites/", label: "Sites & Locations", icon: "map", need: "customers" },
-    ],
-  },
-  {
-    title: "Business",
-    items: [
       { href: "/quotes/", label: "Quotations", icon: "quote", need: "finance", badge: "quotesExpiring" },
       { href: "/invoices/", label: "Invoices", icon: "receipt", need: "finance", badge: "overdue" },
       { href: "/payments/", label: "Payments", icon: "card", need: "finance" },
       { href: "/expenses/", label: "Expenses", icon: "wallet", need: "finance" },
-      { href: "/suppliers/", label: "Suppliers", icon: "truck", need: "finance" },
     ],
   },
   {
-    title: "Workspace",
+    title: "More tools",
+    folded: true,
     items: [
-      { href: "/projects/", label: "Projects", icon: "layers", expandable: "projects" },
+      { href: "/reports/", label: "Reports & Excel", icon: "chart", need: "finance" },
+      { href: "/finance/", label: "Financial Overview", icon: "pie", need: "finance" },
+      { href: "/performance/", label: "Business Performance", icon: "trend", need: "finance" },
+      { href: "/activity/", label: "Activity", icon: "activity", badge: "activity" },
+      { href: "/projects/", label: "Projects", icon: "layers" },
+      { href: "/sites/", label: "Sites & Locations", icon: "map", need: "customers" },
       { href: "/team/", label: "Teams & Staff", icon: "team" },
+      { href: "/suppliers/", label: "Suppliers", icon: "truck", need: "finance" },
       { href: "/materials/", label: "Equipment & Materials", icon: "box", also: ["/services/"] },
       { href: "/documents/", label: "Documents", icon: "file", badge: "docsExpiring" },
       { href: "/messages/", label: "Messages", icon: "message", need: "customers" },
-    ],
-  },
-  {
-    title: "Analytics",
-    items: [
-      { href: "/reports/", label: "Reports", icon: "chart", need: "finance" },
-      { href: "/finance/", label: "Financial Overview", icon: "pie", need: "finance" },
-      { href: "/performance/", label: "Business Performance", icon: "trend", need: "finance" },
     ],
   },
   {

@@ -11,5 +11,5 @@ export const BUSINESS_PROFILE: Partial<Settings> = {
   phone_alt: "081 593 0070",
   email: "zulusabata8@gmail.com",
   vendor_numbers: "GDE vendor no: 1100 173760",
-  brand_color: "#2a4a68",
+  brand_color: "#1c1c1f", // black, to match the logo
 };

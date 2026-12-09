@@ -5,6 +5,8 @@ import { saveSettings } from "@/lib/settings";
 import { useAttachments, useBlobUrl, useSettings } from "@/lib/hooks";
 import { addAttachment } from "@/lib/repo";
 import { compressImage } from "@/lib/files";
+import { BRANDED } from "@/lib/deploy";
+import { BrandLogo } from "./BrandLogo";
 import { formatNumber } from "@/lib/calc";
 import { setLockMinutes } from "@/lib/auth";
 import type { Settings } from "@/lib/types";
@@ -91,17 +93,24 @@ export function SettingsForm({ sections, onSaved, saveLabel = "Save settings" }:
         <Card title="Logo and branding">
           <div className="flex items-center gap-4">
             <div className="flex h-20 w-32 items-center justify-center overflow-hidden rounded-xl border border-dashed border-slate-300 bg-slate-50">
-              {logoUrl ? <img src={logoUrl} alt="Logo" className="max-h-full max-w-full object-contain" /> : <span className="text-xs text-slate-400">No logo</span>}
+              {logoUrl ? (
+                <img src={logoUrl} alt="Logo" className="max-h-full max-w-full object-contain" />
+              ) : BRANDED ? (
+                <BrandLogo className="w-full p-1.5" />
+              ) : (
+                <span className="text-xs text-slate-400">No logo</span>
+              )}
             </div>
             <div className="flex flex-col gap-2">
               <Button variant="secondary" onClick={() => fileRef.current?.click()}>
-                {logo ? "Change logo" : "Upload logo"}
+                {logo ? "Change logo" : BRANDED ? "Upload a different logo" : "Upload logo"}
               </Button>
               {logo && (
                 <Button variant="ghost" onClick={() => set("logo_id", null)}>
-                  Remove logo
+                  {BRANDED ? "Use company logo" : "Remove logo"}
                 </Button>
               )}
+              {BRANDED && !logo && <span className="text-xs text-slate-500">Company logo is built in</span>}
             </div>
             <input
               ref={fileRef}

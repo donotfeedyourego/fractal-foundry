@@ -94,8 +94,9 @@ function Inner() {
         )}
       </Card>
 
-      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
         <Button
+          className="col-span-2 sm:col-span-1"
           icon="share"
           busy={busy === "share"}
           onClick={async () => {
@@ -118,7 +119,20 @@ function Inner() {
             setBusy(null);
           }}
         >
-          Download
+          Download PDF
+        </Button>
+        <Button
+          variant="secondary"
+          icon="file"
+          busy={busy === "word"}
+          onClick={async () => {
+            setBusy("word");
+            const { invoiceDocx } = await import("@/lib/word");
+            downloadBlob(await invoiceDocx(inv, c || undefined, await getBranding(), payments, LITE ? undefined : job?.job_number), safeFileName(`Invoice_${inv.invoice_number}.docx`));
+            setBusy(null);
+          }}
+        >
+          Word
         </Button>
         <a
           href={whatsappLink(c?.phone, sendMsg)}

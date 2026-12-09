@@ -14,7 +14,7 @@ export { cx };
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "success";
 const variants: Record<Variant, string> = {
   primary:
-    "text-white bg-[linear-gradient(180deg,#ec9a55,#d26b2c)] shadow-[0_8px_20px_-8px_rgba(223,122,55,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110",
+    "text-[var(--accent-ink)] bg-[linear-gradient(180deg,var(--accent-from),var(--accent-to))] shadow-[0_8px_20px_-8px_var(--accent-glow),inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110",
   secondary: "bg-slate-100 text-ink border border-slate-300 hover:bg-slate-200 backdrop-blur",
   ghost: "text-ink hover:bg-slate-100",
   danger: "bg-red-50 text-red-700 border border-red-200 hover:bg-red-200/40",

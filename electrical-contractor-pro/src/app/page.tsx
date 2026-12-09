@@ -3,14 +3,13 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Icon, type IconName } from "@/components/Icon";
 import { Badge, Card, cx, Skeleton } from "@/components/ui";
-import { IncomeExpenseChart } from "@/components/Charts";
 import { useSession } from "@/components/AppShell";
 import { useBizData, useSettings, useToday } from "@/lib/hooks";
 import { can } from "@/lib/auth";
-import { addDays, fmtDate, fmtDateTime, money } from "@/lib/format";
+import { addDays, fmtDate, money } from "@/lib/format";
 import { docTotals, expenseNet, invoiceBalance, invoiceStatus, jobCosting, jobValue, lastMonths, monthlySummary, quoteStatus } from "@/lib/calc";
 import { buildActivity, isActiveJob } from "@/lib/insights";
-import { ActivityList, ScheduleRow } from "@/components/Feed";
+import { ScheduleRow } from "@/components/Feed";
 import type { Job } from "@/lib/types";
 import { LITE } from "@/lib/deploy";
 
@@ -58,7 +57,7 @@ function LiteHome() {
   return (
     <div className="space-y-5">
       <section className="card overflow-hidden p-6 md:p-8">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(231,150,80,0.22),transparent_65%)]" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]" />
         <p className="eyebrow">{new Date(today + "T12:00:00").toLocaleDateString("en-ZA", { weekday: "long", day: "numeric", month: "long" })}</p>
         <h1 className="mt-2 text-[28px] font-semibold leading-tight tracking-tight text-ink md:text-[34px]">
           {greet}
@@ -253,19 +252,18 @@ function Dashboard() {
     <div className="space-y-5">
       {/* Welcome */}
       <section className="card overflow-hidden p-6 md:p-8">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(231,150,80,0.22),transparent_65%)]" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]" />
         <p className="eyebrow">{new Date(today + "T12:00:00").toLocaleDateString("en-ZA", { weekday: "long", day: "numeric", month: "long" })}</p>
         <h1 className="mt-2 text-[28px] font-semibold leading-tight tracking-tight text-ink md:text-[34px]">
           {greet}
           {first ? `, ${first}` : ""}.
         </h1>
-        <p className="mt-1 text-[15px] text-slate-500">Here&apos;s what&apos;s happening with your business today.</p>
-        <div className="-mx-6 mt-6 flex gap-2.5 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+        <p className="mt-1 text-[15px] text-slate-500">What would you like to do?</p>
+        <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:flex lg:flex-wrap">
           {finance && <QuickAction href="/quotes/edit/" icon="quote" label="Create quotation" primary />}
           {finance && <QuickAction href="/invoices/edit/" icon="receipt" label="Generate invoice" />}
+          <QuickAction href="/jobs/new/" icon="jobs" label="New job" primary={!finance} />
           {can(session?.role, "customers") && <QuickAction href="/customers/new/" icon="users" label="Add new client" />}
-          <QuickAction href="/jobs/new/" icon="jobs" label="Create work order" primary={!finance} />
-          <QuickAction href="/jobs/new/?status=Scheduled" icon="calendar" label="Schedule appointment" />
         </div>
       </section>
 
@@ -281,6 +279,18 @@ function Dashboard() {
         </div>
       ) : (
         <>
+          {d.empty && (
+            <Card>
+              <p className="font-semibold text-ink">Get started</p>
+              <p className="mt-1 text-sm text-slate-500">
+                Add your first client, then create a work order, quotation or invoice. Finish your business details (address, banking, VAT) in{" "}
+                <Link className="font-medium text-electric-600" href="/settings/">
+                  Settings
+                </Link>{" "}
+                so they print on your documents.
+              </p>
+            </Card>
+          )}
           {(d.overdue.length > 0 || d.completedNotInvoiced.length > 0) && finance && (
             <div className="grid gap-2 md:grid-cols-2">
               {d.overdue.length > 0 && (
@@ -296,16 +306,16 @@ function Dashboard() {
             </div>
           )}
 
-          {/* Business overview */}
+          {/* Money and work at a glance */}
           <section>
-            <h2 className="eyebrow mb-3 px-1">Business overview</h2>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <h2 className="eyebrow mb-3 px-1">At a glance</h2>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {finance && (
                 <Stat
                   icon="receipt"
-                  label="Total outstanding invoices"
+                  label="Owed to you"
                   value={money(d.open.reduce((a, x) => a + x.bal, 0))}
-                  sub={`${d.open.length} unpaid`}
+                  sub={`${d.open.length} unpaid invoice${d.open.length === 1 ? "" : "s"}`}
                   href="/invoices/?status=open"
                   testid="stat-outstanding"
                 />
@@ -313,7 +323,7 @@ function Dashboard() {
               {finance && (
                 <Stat
                   icon="trend"
-                  label="Revenue this month"
+                  label="Invoiced this month"
                   value={money(d.revenue)}
                   sub={`${money(d.received)} received`}
                   trend={trendOf(d.revenue, d.revenueLast)}
@@ -324,50 +334,38 @@ function Dashboard() {
               {finance && (
                 <Stat
                   icon="quote"
-                  label="Pending quotations"
+                  label="Quotes waiting"
                   value={String(d.pendingQ.length)}
                   sub={money(d.pendingQ.reduce((a, x) => a + docTotals(x.q).total, 0))}
                   href="/quotes/?status=pending"
                   testid="stat-pending-quotes"
                 />
               )}
-              <Stat icon="layers" label="Active projects" value={String(d.ongoing.length)} sub={finance ? `${money(d.ongoingValue)} in progress` : "jobs in progress"} href="/projects/" testid="stat-ongoing" />
-              <Stat icon="calendar" label="Upcoming appointments" value={String(d.upcoming.length)} sub="next 7 days" href="/schedule/" />
-              <Stat icon="check" label="Completed jobs" value={String(d.done)} sub="this month" trend={trendOf(d.done, d.doneLast)} href="/jobs/?status=done" />
+              <Stat icon="layers" label="Jobs in progress" value={String(d.ongoing.length)} sub={`${d.upcoming.length} booked this week`} href="/jobs/" testid="stat-ongoing" />
             </div>
           </section>
 
-          {finance && (
-            <section className="grid gap-3 lg:grid-cols-5">
-              <Card title="This month's money" className="lg:col-span-2">
+          <section className={cx("grid gap-3", finance && "lg:grid-cols-2")}>
+            {finance && (
+              <Card title="This month's money">
                 <dl className="divide-y divide-slate-100">
                   <MoneyRow label="Invoiced (excl. VAT)" value={money(d.revenue)} />
                   <MoneyRow label="Expenses" value={money(d.exp)} testid="stat-expenses" />
-                  <MoneyRow label="Net operating profit" value={money(d.revenue - d.exp)} tone={d.revenue - d.exp >= 0 ? "green" : "red"} testid="stat-profit" />
+                  <MoneyRow label="Profit" value={money(d.revenue - d.exp)} tone={d.revenue - d.exp >= 0 ? "green" : "red"} testid="stat-profit" />
                   <MoneyRow label="Overdue" value={money(d.overdue.reduce((a, x) => a + x.bal, 0))} tone={d.overdue.length ? "red" : undefined} testid="stat-overdue" />
                 </dl>
+                <Link href="/finance/" className="mt-3 inline-block text-sm font-semibold text-electric-600">
+                  Full financial overview
+                </Link>
               </Card>
-              <Card title="Income vs expenses" className="lg:col-span-3">
-                <IncomeExpenseChart data={d.chart} />
-              </Card>
-            </section>
-          )}
-
-          <section className="grid gap-3 lg:grid-cols-2">
-            <Card title="Activity" action={<Link href="/activity/" className="text-sm font-semibold text-electric-600">View all</Link>}>
-              {d.activity.length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-500">New quotations, invoices, payments, clients and work orders will appear here as you add them.</p>
-              ) : (
-                <ActivityList events={d.activity} />
-              )}
-            </Card>
-            <Card title="Upcoming schedule" action={<Link href="/schedule/" className="text-sm font-semibold text-electric-600">Calendar</Link>}>
+            )}
+            <Card title="Coming up" action={<Link href="/schedule/" className="text-sm font-semibold text-electric-600">Calendar</Link>}>
               <WeekStrip today={today} jobs={d.upcoming} />
               {d.upcoming.length === 0 ? (
                 <p className="py-5 text-center text-sm text-slate-500">
                   Nothing booked for the next 7 days.{" "}
                   <Link href="/jobs/new/?status=Scheduled" className="font-semibold text-electric-600">
-                    Schedule an appointment
+                    Book a job
                   </Link>
                 </p>
               ) : (
@@ -379,19 +377,6 @@ function Dashboard() {
               )}
             </Card>
           </section>
-
-          {d.empty && (
-            <Card>
-              <p className="font-semibold text-ink">Get started</p>
-              <p className="mt-1 text-sm text-slate-500">
-                Add your first client, then create a work order, quotation or invoice. Finish your business details (address, banking, VAT) in{" "}
-                <Link className="font-medium text-electric-600" href="/settings/">
-                  Settings
-                </Link>{" "}
-                so they print on your documents.
-              </p>
-            </Card>
-          )}
         </>
       )}
     </div>
@@ -410,9 +395,9 @@ function QuickAction({ href, icon, label, primary }: { href: string; icon: IconN
       href={href}
       className={cx(
         "press flex shrink-0 items-center gap-2.5 rounded-full border py-2.5 pl-2.5 pr-4 text-sm font-semibold transition",
-        primary ? "border-transparent text-white" : "border-slate-300 bg-slate-100 text-ink hover:border-electric-400 hover:bg-slate-200",
+        primary ? "border-transparent text-[var(--accent-ink)]" : "border-slate-300 bg-slate-100 text-ink hover:border-electric-400 hover:bg-slate-200",
       )}
-      style={primary ? { background: "linear-gradient(180deg,#ec9a55,#d26b2c)", boxShadow: "0 10px 24px -10px rgba(223,122,55,0.8), inset 0 1px 0 rgba(255,255,255,0.25)" } : undefined}
+      style={primary ? { background: "linear-gradient(180deg,var(--accent-from),var(--accent-to))", boxShadow: "0 10px 24px -10px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.25)" } : undefined}
     >
       <span className={cx("flex h-8 w-8 items-center justify-center rounded-full", primary ? "bg-white/20" : "bg-electric-50 text-electric-600")}>
         <Icon name={icon} className="h-4 w-4" />

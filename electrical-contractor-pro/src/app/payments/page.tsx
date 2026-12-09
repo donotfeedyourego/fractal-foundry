@@ -1,4 +1,5 @@
 "use client";
+import { ExcelButton } from "@/components/ExcelButton";
 import { useMemo, useState } from "react";
 import { EmptyState, List, ListRow, PageHeader, TextInput } from "@/components/ui";
 import { useAll, useToday } from "@/lib/hooks";
@@ -16,7 +17,7 @@ export default function PaymentsPage() {
   const list = (payments || []).filter((p) => !month || p.date.startsWith(month)).sort((a, b) => b.date.localeCompare(a.date));
   return (
     <div>
-      <PageHeader title="Payments received" back="/finance/" subtitle={`${money(list.reduce((s, p) => s + p.amount, 0))} in ${month ? fmtMonth(month) : "total"}`} />
+      <PageHeader title="Payments received" back="/finance/" subtitle={`${money(list.reduce((s, p) => s + p.amount, 0))} in ${month ? fmtMonth(month) : "total"}`} actions={<ExcelButton kind="payments" />} />
       <TextInput type="month" aria-label="Month" value={month} onChange={(e) => setMonth(e.target.value)} className="mb-3" />
       {payments && list.length === 0 ? (
         <EmptyState icon="check" title="No payments in this period" />

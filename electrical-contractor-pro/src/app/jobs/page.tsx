@@ -1,4 +1,5 @@
 "use client";
+import { ExcelButton } from "@/components/ExcelButton";
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Badge, Chips, EmptyState, LinkButton, List, ListRow, PageHeader, SearchBox } from "@/components/ui";
@@ -53,7 +54,7 @@ function Inner() {
 
   return (
     <div>
-      <PageHeader title="Jobs" actions={<LinkButton href="/jobs/new/" icon="plus">New</LinkButton>} />
+      <PageHeader title="Jobs" actions={<><ExcelButton kind="jobs" /><LinkButton href="/jobs/new/" icon="plus">New</LinkButton></>} />
       <SearchBox value={q} onChange={setQ} placeholder="Search job no., customer, address, bus reg…" />
       <Chips
         value={f.value}

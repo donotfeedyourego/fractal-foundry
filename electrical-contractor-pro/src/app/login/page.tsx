@@ -16,7 +16,8 @@ import {
 import { cloudEnabled } from "@/lib/supabase";
 import { BrandMark } from "@/components/BrandMark";
 import { InstallApp } from "@/components/InstallApp";
-import { APP_NAME, DEMO } from "@/lib/deploy";
+import { APP_NAME, BRANDED, DEMO } from "@/lib/deploy";
+import { BrandLogo } from "@/components/BrandLogo";
 import { ensureDemo } from "@/lib/demo";
 
 type Mode = "signin" | "create" | "reset" | "recovery";
@@ -175,13 +176,20 @@ function LoginInner() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
-      <div className="page-enter mb-7 flex items-center gap-3.5">
-        <BrandMark size={52} />
-        <div>
-          <div className="text-lg font-semibold leading-tight tracking-tight text-ink">{APP_NAME}</div>
-          <div className="text-sm text-slate-500">Business management workspace</div>
+      {BRANDED ? (
+        <div className="page-enter mb-6 flex w-full max-w-sm flex-col items-center">
+          <h1 className="sr-only">{APP_NAME}</h1>
+          <BrandLogo className="w-64 max-w-full" />
         </div>
-      </div>
+      ) : (
+        <div className="page-enter mb-7 flex items-center gap-3.5">
+          <BrandMark size={52} />
+          <div>
+            <div className="text-lg font-semibold leading-tight tracking-tight text-ink">{APP_NAME}</div>
+            <div className="text-sm text-slate-500">Business management workspace</div>
+          </div>
+        </div>
+      )}
       <InstallApp className="mb-4 w-full max-w-sm" />
       <div className="card w-full max-w-sm rounded-[2rem] p-7">{children}</div>
       <p className="mt-6 max-w-sm text-center text-xs text-slate-400">

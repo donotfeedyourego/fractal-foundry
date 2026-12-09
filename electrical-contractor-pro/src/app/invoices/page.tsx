@@ -1,4 +1,6 @@
 "use client";
+import { ExcelButton } from "@/components/ExcelButton";
+import { LITE } from "@/lib/deploy";
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Badge, Chips, EmptyState, LinkButton, List, ListRow, PageHeader, SearchBox } from "@/components/ui";
@@ -28,7 +30,7 @@ function Inner() {
   const opts = ["all", "open", ...INVOICE_STATUSES].map((v) => ({ value: v, label: v === "all" ? "All" : v === "open" ? "Outstanding" : v, count: rows.filter((r) => test(r, v)).length }));
   return (
     <div>
-      <PageHeader title="Invoices" back="/finance/" subtitle={totalBal ? `${money(totalBal)} outstanding in this view` : undefined} actions={<LinkButton href="/invoices/edit/" icon="plus">New</LinkButton>} />
+      <PageHeader title="Invoices" back="/finance/" subtitle={totalBal ? `${money(totalBal)} outstanding in this view` : undefined} actions={<>{!LITE && <ExcelButton kind="invoices" />}<LinkButton href="/invoices/edit/" icon="plus">New</LinkButton></>} />
       <SearchBox value={q} onChange={setQ} placeholder="Search invoice no., customer, PO…" />
       <Chips value={filter} onChange={(v) => router.replace(`/invoices/?status=${encodeURIComponent(v)}`)} options={opts} />
       {invoices && list.length === 0 ? (

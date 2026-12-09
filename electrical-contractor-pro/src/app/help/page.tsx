@@ -34,6 +34,18 @@ const FAQ: { q: string; a: React.ReactNode; full?: boolean }[] = [
     ),
   },
   {
+    full: true,
+    q: "Does it work with Microsoft Office, Google and other computers?",
+    a: (
+      <>
+        Yes. Every quotation and invoice has a <b>Word</b> button (an editable .docx) and a <b>PDF</b>. Clients, quotations, invoices, payments, expenses and jobs each have an{" "}
+        <b>Excel</b> button, and <Link href="/data/" className="font-semibold text-electric-600">Data &amp; backup</Link> downloads everything in one workbook. These open in Microsoft Word and
+        Excel, Google Docs and Sheets, Apple Pages and Numbers, and LibreOffice. The app itself runs on Android, iPhone, iPad, Windows and Mac: on a computer open the link in Chrome or Edge
+        and choose <b>Install</b> in the address bar.
+      </>
+    ),
+  },
+  {
     q: "How do I back up my information?",
     a: (
       <>

@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const ExcelJS = require("exceljs");
+const JSZip = require("jszip");
 
 const PORT = 4173;
 const BASE = `http://localhost:${PORT}`;
@@ -118,7 +119,7 @@ try {
     assert.equal(await field("Contact person").inputValue(), "Nhlakaniphoyezwe Sabata Zulu");
     assert.equal(await field("Alternative phone").inputValue(), "081 593 0070");
     assert.match(await field("Supplier / vendor numbers").inputValue(), /1100 173760/);
-    await page.getByText("No logo").waitFor();
+    await page.getByText("Company logo is built in").waitFor();
     await field("Business address").fill("12 Voltage Road\nPinetown\n3610");
     await page.getByLabel("Registered for VAT").check({ force: true });
     await field("VAT registration number *").fill("123");
@@ -321,6 +322,26 @@ try {
   await check("quote PDF downloads", async () => {
     const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download" }).click()]);
     await dl.saveAs(`test-results/downloads/${dl.suggestedFilename()}`);
+  });
+
+  await check("quote opens in Word, and the quote list exports to Excel", async () => {
+    const [w] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Word", exact: true }).click()]);
+    assert.match(w.suggestedFilename(), /^Quotation_QUO-0001\.docx$/);
+    const zip = await JSZip.loadAsync(readFileSync(await w.path()));
+    const xml = await zip.file("word/document.xml").async("string");
+    assert.ok(xml.includes("QUOTATION") && xml.includes("QUO-0001") && xml.includes("Prosperous Initiative Minds cc"), "Word quote is missing its content");
+    assert.ok(Object.keys(zip.files).some((f) => f.startsWith("word/media/")), "Word quote has no company logo");
+    await page.goto(BASE + "/quotes/");
+    const [x] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download as Excel" }).click()]);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(readFileSync(await x.path()));
+    const ws = wb.getWorksheet("Quotations");
+    assert.ok(ws, "no Quotations sheet");
+    const cells = [];
+    ws.eachRow((r) => r.eachCell((c) => cells.push(String(c.value))));
+    assert.ok(cells.includes("QUO-0001"), "QUO-0001 missing from Excel");
+    await page.goto(quoteUrl);
+    await sees("QUO-0001");
   });
 
   let quoteJobUrl;

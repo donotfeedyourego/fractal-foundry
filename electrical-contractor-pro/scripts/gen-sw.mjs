@@ -1,13 +1,16 @@
 // Generates out/sw.js after `next build`: precaches every file of the static
 // export so the installed app opens and works with no signal.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const OUT = "out";
 const BASE = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
 const LITE = process.env.NEXT_PUBLIC_EDITION === "lite";
+// The full app is the Prosperous Initiative Minds system; its logo ships only with that edition.
+const BRANDED = !DEMO && !LITE;
+if (!BRANDED) rmSync(join(OUT, "brand"), { recursive: true, force: true });
 const PREFIX = DEMO ? "ecp-demo-" : LITE ? "ecp-lite-" : "ecp-app-";
 const files = [];
 const hash = createHash("sha256");
@@ -84,6 +87,13 @@ m.start_url = fix(m.start_url);
 m.scope = fix(m.scope);
 m.icons = m.icons.map((i) => ({ ...i, src: fix(i.src) }));
 m.shortcuts = (m.shortcuts || []).map((x) => ({ ...x, url: fix(x.url) }));
+if (BRANDED) {
+  m.name = "Prosperous Initiative Minds";
+  m.short_name = "PIM";
+  m.description = "Jobs, quotes, invoices, payments and clients for Prosperous Initiative Minds.";
+  m.background_color = m.theme_color = "#080809";
+  m.icons = m.icons.map((i) => ({ ...i, src: i.src.replace(BASE + "/icons/", BASE + "/brand/icons/") }));
+}
 if (DEMO) {
   m.name = "Electrical Contractor Pro (Demo)";
   m.short_name = "Contractor Demo";

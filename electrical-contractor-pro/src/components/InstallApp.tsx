@@ -63,7 +63,7 @@ export function InstallApp({ className = "" }: { className?: string }) {
         onClick={install}
         className="press flex w-full items-center gap-3 rounded-2xl border border-electric-400/40 bg-electric-100 px-4 py-3 text-left"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#ec9a55,#d26b2c)] text-white">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(145deg,var(--accent-from),var(--accent-to))] text-[var(--accent-ink)]">
           <Icon name="download" className="h-5 w-5" />
         </span>
         <span className="min-w-0">

@@ -1,4 +1,5 @@
 "use client";
+import { ExcelButton } from "@/components/ExcelButton";
 import { useMemo, useState } from "react";
 import { LITE } from "@/lib/deploy";
 import { Badge, Chips, EmptyState, LinkButton, List, ListRow, PageHeader, SearchBox } from "@/components/ui";
@@ -32,7 +33,7 @@ export default function CustomersPage() {
 
   return (
     <div>
-      <PageHeader title="Customers" actions={<LinkButton href="/customers/new/" icon="plus">New</LinkButton>} />
+      <PageHeader title="Customers" actions={<>{!LITE && <ExcelButton kind="clients" />}<LinkButton href="/customers/new/" icon="plus">New</LinkButton></>} />
       <SearchBox value={q} onChange={setQ} placeholder="Search name, contact, phone, ref…" />
       <Chips
         value={cat}

@@ -1,4 +1,6 @@
 "use client";
+import { ExcelButton } from "@/components/ExcelButton";
+import { LITE } from "@/lib/deploy";
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Badge, Chips, EmptyState, LinkButton, List, ListRow, PageHeader, SearchBox } from "@/components/ui";
@@ -26,7 +28,7 @@ function Inner() {
   const opts = ["all", "pending", ...QUOTE_STATUSES].map((v) => ({ value: v, label: v === "all" ? "All" : v === "pending" ? "Open" : v, count: rows.filter((r) => test(r.st, v)).length }));
   return (
     <div>
-      <PageHeader title="Quotations" back="/finance/" actions={<LinkButton href="/quotes/edit/" icon="plus">New</LinkButton>} />
+      <PageHeader title="Quotations" back="/finance/" actions={<>{!LITE && <ExcelButton kind="quotes" />}<LinkButton href="/quotes/edit/" icon="plus">New</LinkButton></>} />
       <SearchBox value={q} onChange={setQ} placeholder="Search quote no., customer, description…" />
       <Chips value={filter} onChange={(v) => router.replace(`/quotes/?status=${v}`)} options={opts} />
       {quotes && list.length === 0 ? (

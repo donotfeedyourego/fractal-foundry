@@ -1,4 +1,5 @@
 "use client";
+import { ExcelButton } from "@/components/ExcelButton";
 import { useMemo, useState } from "react";
 import { Card, Chips, EmptyState, LinkButton, List, ListRow, PageHeader, SearchBox, TextInput } from "@/components/ui";
 import { BarList } from "@/components/Charts";
@@ -31,7 +32,7 @@ export default function ExpensesPage() {
 
   return (
     <div>
-      <PageHeader title="Expenses" back="/finance/" actions={<LinkButton href="/expenses/edit/" icon="plus">Add</LinkButton>} />
+      <PageHeader title="Expenses" back="/finance/" actions={<><ExcelButton kind="expenses" /><LinkButton href="/expenses/edit/" icon="plus">Add</LinkButton></>} />
       <Chips
         value={period}
         onChange={setPeriod}

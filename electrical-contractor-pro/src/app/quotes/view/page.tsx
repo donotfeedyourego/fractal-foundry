@@ -85,8 +85,9 @@ function Inner() {
         )}
       </div>
 
-      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
         <Button
+          className="col-span-2 sm:col-span-1"
           icon="share"
           busy={busy === "share"}
           onClick={async () => {
@@ -110,7 +111,20 @@ function Inner() {
             setBusy(null);
           }}
         >
-          Download
+          Download PDF
+        </Button>
+        <Button
+          variant="secondary"
+          icon="file"
+          busy={busy === "word"}
+          onClick={async () => {
+            setBusy("word");
+            const { quoteDocx } = await import("@/lib/word");
+            downloadBlob(await quoteDocx(q!, c || undefined, await getBranding()), safeFileName(`Quotation_${q.quote_number}.docx`));
+            setBusy(null);
+          }}
+        >
+          Word
         </Button>
         <a
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-glass px-4 font-semibold text-emerald-700"

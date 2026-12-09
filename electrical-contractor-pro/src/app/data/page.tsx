@@ -14,6 +14,7 @@ import { hasSampleData, removeSampleData } from "@/lib/sample";
 import { eraseLocalData } from "@/lib/repo";
 import { can } from "@/lib/auth";
 import { LITE } from "@/lib/deploy";
+import { ExcelButton } from "@/components/ExcelButton";
 
 export default function DataPage() {
   const toast = useToast();
@@ -140,8 +141,20 @@ export default function DataPage() {
             }
           }}
         />
-        <p className="mt-3 text-xs text-slate-500">Spreadsheet exports (Excel / CSV) are under Finance → Reports.</p>
       </Card>
+
+      {!LITE && (
+        <Card title="Microsoft Office and other programs" className="mb-4">
+          <p className="text-sm text-slate-600">
+            Download every client, quotation, invoice, payment, expense and job as one Excel workbook. It opens in Microsoft Excel, Google Sheets, Apple Numbers and
+            LibreOffice. Each quotation and invoice also has a <b>Word</b> button for an editable Word document, and a PDF.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <ExcelButton kind={["clients", "quotes", "invoices", "payments", "expenses", "jobs"]} label="Download all records (Excel)" />
+          </div>
+          <p className="mt-3 text-xs text-slate-500">Reports for a month, year or tax year are under More tools → Reports &amp; Excel.</p>
+        </Card>
+      )}
 
       {owner && sample && (
         <Card title="Sample records on this device">

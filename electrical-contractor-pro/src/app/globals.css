@@ -46,6 +46,11 @@
   --field: rgba(10, 8, 7, 0.38);
   --shadow: 0 1px 0 rgba(255, 240, 220, 0.05) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.25);
   --glow: rgba(214, 128, 62, 0.16);
+  /* Main buttons and badges */
+  --accent-from: #ec9a55;
+  --accent-to: #d26b2c;
+  --accent-glow: rgba(223, 122, 55, 0.7);
+  --accent-ink: #ffffff;
 
   --color-white: #ffffff;
   --color-slate-50: rgba(255, 244, 230, 0.035);
@@ -124,6 +129,54 @@
   --color-electric-500: #c9642a;
   --color-electric-600: #b0541d;
   --color-electric-700: #8f4313;
+}
+
+/* ---------------------------------------------------------------- Prosperous Initiative Minds (full app)
+   Black, silver and gold from the company logo. <html data-brand="pim"> is set by the full app only. */
+:root[data-brand="pim"]:not([data-theme="day"]) {
+  --bg: #08080a;
+  --glass: rgba(32, 31, 34, 0.55);
+  --glass-strong: rgba(22, 22, 24, 0.9);
+  --glass-line: rgba(232, 205, 130, 0.13);
+  --champagne: #e6c66e;
+  --glow: rgba(214, 166, 40, 0.13);
+  --accent-from: #f0cf6a;
+  --accent-to: #c99520;
+  --accent-glow: rgba(214, 166, 40, 0.6);
+  --accent-ink: #151309;
+  --edge: rgba(226, 186, 80, 0.45);
+  --color-slate-50: rgba(240, 236, 228, 0.035);
+  --color-slate-100: rgba(240, 236, 228, 0.06);
+  --color-slate-200: rgba(240, 236, 228, 0.09);
+  --color-slate-300: rgba(240, 236, 228, 0.15);
+  --color-electric-50: rgba(222, 178, 58, 0.13);
+  --color-electric-100: rgba(222, 178, 58, 0.24);
+  --color-electric-400: #ecc75a;
+  --color-electric-500: #d6a42a;
+  --color-electric-600: #e9c255;
+  --color-electric-700: #f2d47f;
+}
+:root[data-brand="pim"][data-theme="day"] {
+  --bg: #f2f1ee;
+  --glass-line: rgba(120, 100, 40, 0.16);
+  --champagne: #8a6a1e;
+  --glow: rgba(200, 160, 40, 0.12);
+  --accent-from: #e8c35a;
+  --accent-to: #b8871a;
+  --accent-glow: rgba(184, 135, 26, 0.55);
+  --accent-ink: #151309;
+  --color-electric-50: #fbf3dc;
+  --color-electric-100: #f3e3b3;
+  --color-electric-400: #c9971f;
+  --color-electric-500: #a87a10;
+  --color-electric-600: #8f670c;
+  --color-electric-700: #75540a;
+}
+
+/* Logo artwork made for dark or light backgrounds */
+:root[data-theme="day"] .logo-night,
+:root:not([data-theme="day"]) .logo-day {
+  display: none;
 }
 
 html,
@@ -206,7 +259,7 @@ body::before {
     inset: auto 12% -1px 12%;
     height: 1px;
     border-radius: 999px;
-    background: linear-gradient(90deg, transparent, rgba(231, 168, 100, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, var(--edge, rgba(231, 168, 100, 0.45)), transparent);
     pointer-events: none;
   }
   a.card,
