@@ -72,6 +72,10 @@ try {
     await page.getByRole("button", { name: "Create account" }).click();
     await page.getByRole("button", { name: /I have saved it/ }).click();
     await page.waitForURL("**/setup/");
+    const bn = page.locator("#bn");
+    assert.equal(await bn.inputValue(), "", "Lite setup must start blank");
+    assert.equal(await page.getByText("Prosperous Initiative").count(), 0);
+    await bn.fill("Ndlovu Electrical");
     await page.getByRole("button", { name: "Save and continue" }).click();
     await page.waitForURL(BASE + "/");
   });
