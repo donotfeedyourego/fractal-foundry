@@ -33,7 +33,6 @@ export const DEFAULT_SETTINGS: Settings = {
   brand_color: "#1e3a8a",
   auto_lock_minutes: 30,
   onboarded: false,
-  use_default_logo: true,
   ...BUSINESS_PROFILE,
 };
 

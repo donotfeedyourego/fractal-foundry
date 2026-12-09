@@ -302,8 +302,6 @@ export interface Settings {
   income_tax_number?: string;
   /** Supplier / vendor numbers clients ask for, e.g. "GDE vendor no: 1100 173760". One per line. */
   vendor_numbers?: string;
-  /** false hides the logo bundled with the app when no logo has been uploaded. */
-  use_default_logo?: boolean;
   vat_registered: boolean;
   vat_number?: string;
   vat_rate: number; // percent

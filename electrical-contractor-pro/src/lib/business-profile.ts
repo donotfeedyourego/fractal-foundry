@@ -13,6 +13,3 @@ export const BUSINESS_PROFILE: Partial<Settings> = {
   vendor_numbers: "GDE vendor no: 1100 173760",
   brand_color: "#2a4a68",
 };
-
-// Logo shipped with the app, used on documents until the owner uploads another.
-export const DEFAULT_LOGO_URL = "/brand/logo.png";

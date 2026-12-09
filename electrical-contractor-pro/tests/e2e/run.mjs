@@ -118,10 +118,7 @@ try {
     assert.equal(await field("Contact person").inputValue(), "Nhlakaniphoyezwe Sabata Zulu");
     assert.equal(await field("Alternative phone").inputValue(), "081 593 0070");
     assert.match(await field("Supplier / vendor numbers").inputValue(), /1100 173760/);
-    await page.waitForFunction(() => {
-      const img = document.querySelector('img[alt="Logo"]');
-      return img && img.complete && img.naturalWidth > 100;
-    }, null, { timeout: 5000 });
+    await page.getByText("No logo").waitFor();
     await field("Business address").fill("12 Voltage Road\nPinetown\n3610");
     await page.getByLabel("Registered for VAT").check({ force: true });
     await field("VAT registration number *").fill("123");

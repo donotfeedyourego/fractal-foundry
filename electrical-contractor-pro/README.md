@@ -23,10 +23,9 @@ Accepted quote → job created · Job completed → prompt to invoice · Invoice
 
 ## Business details and logo
 
-This installation is set up for **Prosperous Initiative Minds cc** (Reg. 2009/048826/23, GDE vendor no. 1100 173760). Those details, the contact person, both phone numbers, the email address and the document colour are in `src/lib/business-profile.ts`. The logo is in `public/brand/logo.png`.
+This installation is set up for **Prosperous Initiative Minds cc** (Reg. 2009/048826/23, GDE vendor no. 1100 173760). Those details, the contact person, both phone numbers, the email address and the document colour are in `src/lib/business-profile.ts`. No logo is bundled: upload one in Settings → Logo and branding and it prints on every document.
 
 - On a new device they pre-fill the setup screen. Whatever the owner saves in **Settings** replaces them.
-- The logo prints on every quote, invoice, statement, job card and report, and works offline. A logo uploaded in Settings → Logo and branding replaces it. "Remove logo" turns it off.
 - Address, bank details and VAT status are **not** pre-filled. They were not on the business card, so the owner enters them during setup. VAT stays off until switched on with a valid VAT number.
 - This repository is public, so anything in `business-profile.ts` is visible to anyone who views it.
 
