@@ -36,8 +36,8 @@ function DemoBanner() {
   return (
     <div className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" data-testid="demo-banner">
       <p>
-        <strong>Demo version.</strong> Records marked [SAMPLE] are made up to show how the app works. Anything you add stays on this device
-        only and is not sent anywhere.
+        <strong>Demo version.</strong> Try it with your own jobs, quotes and invoices. Anything you add stays on this device only and is
+        not sent anywhere.
       </p>
       <button
         type="button"
