@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
+import { BASE_PATH } from "@/lib/deploy";
 
 type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 let deferred: PromptEvent | null = null;
@@ -24,6 +25,7 @@ export function InstallApp({ className = "" }: { className?: string }) {
   const [installed, setInstalled] = useState(true);
   const [ios, setIos] = useState(false);
   const [help, setHelp] = useState(false);
+  const [copied, setCopied] = useState(false);
   useEffect(() => {
     const f = () => tick((n) => n + 1);
     listeners.add(f);
@@ -33,6 +35,16 @@ export function InstallApp({ className = "" }: { className?: string }) {
     return () => void listeners.delete(f);
   }, []);
   if (installed) return null;
+
+  async function copy() {
+    const url = window.location.origin + BASE_PATH + "/";
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.prompt("Copy this link:", url);
+    }
+    setCopied(true);
+  }
 
   async function install() {
     if (deferred) {
@@ -62,14 +74,34 @@ export function InstallApp({ className = "" }: { className?: string }) {
       {help && (
         <div className="mt-2 rounded-2xl border border-slate-200 bg-glass px-4 py-3 text-sm text-slate-700">
           {ios ? (
-            <ol className="list-decimal space-y-1 pl-5">
-              <li>Open this page in <b>Safari</b> (other iPhone browsers can&apos;t install apps).</li>
-              <li>Tap the <b>Share</b> button (square with an arrow up).</li>
-              <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-            </ol>
+            <>
+              <ol className="list-decimal space-y-1.5 pl-5">
+                <li>
+                  Make sure this page is open in <b>Safari</b>. If you tapped the link in WhatsApp, email or Facebook, tap <b>Open in Safari</b> (the compass icon or the
+                  <b> •••</b> menu), or copy the link below and paste it into Safari.
+                </li>
+                <li>
+                  Tap the <b>•••</b> button next to the address bar, then tap <b>Share</b>. (On older iPhones, tap the <b>Share</b> button — the square with an arrow — at the
+                  bottom of the screen.)
+                </li>
+                <li>
+                  Scroll down and tap <b>Add to Home Screen</b>. If you don&apos;t see it, tap <b>View More</b> or <b>Edit Actions</b> at the bottom of the list.
+                </li>
+                <li>
+                  Leave <b>Open as Web App</b> switched on (if shown) and tap <b>Add</b>.
+                </li>
+              </ol>
+              <p className="mt-2 text-xs text-slate-500">
+                On iPhone the installed app keeps its own storage, separate from Safari. Open it from the Home Screen and create your login there. If you already captured work
+                in Safari, download a backup from Data &amp; backup first, then restore it in the installed app.
+              </p>
+              <button type="button" onClick={copy} className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-ink">
+                {copied ? "Link copied — paste it into Safari" : "Copy link to open in Safari"}
+              </button>
+            </>
           ) : (
             <ol className="list-decimal space-y-1 pl-5">
-              <li>Open this page in <b>Chrome</b> (or Samsung Internet).</li>
+              <li>Open this page in <b>Chrome</b> (or Samsung Internet). If you tapped the link inside WhatsApp or email, use <b>⋮ → Open in Chrome</b> first.</li>
               <li>Tap the menu <b>⋮</b> at the top right.</li>
               <li>Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.</li>
             </ol>

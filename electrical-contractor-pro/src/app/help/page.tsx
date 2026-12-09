@@ -24,7 +24,9 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: "How do I install it on my phone?",
     a: (
       <>
-        On Android (Chrome): open the menu ⋮ and choose <b>Install app</b> or <b>Add to Home screen</b>. On iPhone (Safari): tap Share, then <b>Add to Home Screen</b>. It then opens full-screen like any other app and works offline.
+        On Android (Chrome): open the menu ⋮ and choose <b>Install app</b> or <b>Add to Home screen</b>. On iPhone: open the link in <b>Safari</b> (not inside WhatsApp or
+        email), tap <b>•••</b> next to the address bar → <b>Share</b> → <b>Add to Home Screen</b> → <b>Add</b>. On iPhone the installed app has its own storage, so create your
+        login inside the installed app (or restore a backup there). It then opens full-screen like any other app and works offline.
       </>
     ),
   },
