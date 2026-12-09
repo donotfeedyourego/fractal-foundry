@@ -39,16 +39,26 @@ async function header(doc: jsPDF, b: Branding, title: string, meta: [string, str
   const brand = hexToRgb(s.brand_color || "#1e3a8a");
   doc.setFillColor(...brand);
   doc.rect(0, 0, W, 4, "F");
-  let y = 12;
+  const top = 12;
+  let y = top;
   let textX = M;
   if (b.logo) {
     try {
       const { w, h } = await imageSize(b.logo);
-      const lh = 20;
-      const lw = Math.min((w / h) * lh, 50);
+      const ratio = w / h;
       const fmt = b.logo.startsWith("data:image/png") ? "PNG" : "JPEG";
-      doc.addImage(b.logo, fmt, M, y - 2, lw, (lw / ((w / h) * lh)) * lh);
-      textX = M + lw + 4;
+      if (ratio > 2.5) {
+        // Wide banner-style logo: give it its own row above the business details.
+        const lw = Math.min(75, ratio * 22);
+        const lh = lw / ratio;
+        doc.addImage(b.logo, fmt, M, top - 4, lw, lh);
+        y = top - 4 + lh + 4;
+      } else {
+        const lh = 20;
+        const lw = Math.min(ratio * lh, 50);
+        doc.addImage(b.logo, fmt, M, top - 2, lw, lw / ratio);
+        textX = M + lw + 4;
+      }
     } catch {
       /* ignore broken logo */
     }
@@ -63,9 +73,11 @@ async function header(doc: jsPDF, b: Branding, title: string, meta: [string, str
   const lines = [
     s.trading_as ? `Trading as ${s.trading_as}` : "",
     ...(s.address || "").split("\n"),
-    [s.phone, s.email].filter(Boolean).join("  |  "),
-    s.website || "",
+    s.contact_person ? `Contact: ${s.contact_person}` : "",
+    [s.phone, s.phone_alt].filter(Boolean).join(" / "),
+    [s.email, s.website].filter(Boolean).join("  |  "),
     s.registration_number ? `Reg. no: ${s.registration_number}` : "",
+    ...(s.vendor_numbers || "").split("\n"),
     s.vat_registered && s.vat_number ? `VAT no: ${s.vat_number}` : "",
   ].filter(Boolean);
   lines.forEach((l, i) => doc.text(t(l), textX, y + 7 + i * 3.8));
@@ -75,9 +87,9 @@ async function header(doc: jsPDF, b: Branding, title: string, meta: [string, str
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
   doc.setTextColor(...brand);
-  doc.text(title, W - M, y + 3, { align: "right" });
+  doc.text(title, W - M, top + 3, { align: "right" });
   doc.setFontSize(8.5);
-  let my = y + 9;
+  let my = top + 9;
   for (const [k, v] of meta) {
     doc.setFont("helvetica", "normal");
     doc.setTextColor(...GREY);
@@ -141,7 +153,7 @@ function footer(doc: jsPDF, s: Settings) {
     doc.setFontSize(7.5);
     doc.setTextColor(...GREY);
     doc.setFont("helvetica", "normal");
-    doc.text(t(`${s.business_name || ""}${s.phone ? "  |  " + s.phone : ""}${s.email ? "  |  " + s.email : ""}`), M, H - 8);
+    doc.text(t([s.business_name, [s.phone, s.phone_alt].filter(Boolean).join(" / "), s.email].filter(Boolean).join("  |  ")), M, H - 8);
     doc.text(`Page ${i} of ${n}`, W - M, H - 8, { align: "right" });
   }
 }

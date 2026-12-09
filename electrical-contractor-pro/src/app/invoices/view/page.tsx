@@ -167,7 +167,7 @@ function Inner() {
         <Card title="Details">
           <dl className="divide-y divide-slate-100">
             <KV label="Customer">
-              <Link className="text-electric-700" href={`/customers/view/?id=${c?.id}`}>
+              <Link className="text-electric-700" href={`/customers/view/?id=${inv.customer_id}`}>
                 {c?.name}
               </Link>
             </KV>

@@ -1,6 +1,7 @@
 import { db } from "./db";
 import type { Settings } from "./types";
 import { nowISO } from "./format";
+import { BUSINESS_PROFILE } from "./business-profile";
 
 export const DEFAULT_SETTINGS: Settings = {
   id: "business",
@@ -32,6 +33,8 @@ export const DEFAULT_SETTINGS: Settings = {
   brand_color: "#1e3a8a",
   auto_lock_minutes: 30,
   onboarded: false,
+  use_default_logo: true,
+  ...BUSINESS_PROFILE,
 };
 
 export async function loadSettings(): Promise<Settings> {

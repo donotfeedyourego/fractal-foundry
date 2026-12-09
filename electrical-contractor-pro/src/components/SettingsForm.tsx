@@ -8,6 +8,7 @@ import { compressImage } from "@/lib/files";
 import { formatNumber } from "@/lib/calc";
 import { setLockMinutes } from "@/lib/auth";
 import type { Settings } from "@/lib/types";
+import { DEFAULT_LOGO_URL } from "@/lib/business-profile";
 
 export type SettingsSection = "business" | "tax" | "banking" | "numbering" | "rates" | "terms" | "team" | "branding" | "security";
 
@@ -54,7 +55,7 @@ export function SettingsForm({ sections, onSaved, saveLabel = "Save settings" }:
         <Card title="Business details">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Business name *" htmlFor="bn" className="sm:col-span-2">
-              <TextInput id="bn" value={s.business_name} onChange={(e) => set("business_name", e.target.value)} placeholder="e.g. Mokoena Electrical" />
+              <TextInput id="bn" value={s.business_name} onChange={(e) => set("business_name", e.target.value)} placeholder="e.g. Your Business Name cc" />
             </Field>
             <Field label="Trading as" htmlFor="ta">
               <TextInput id="ta" value={s.trading_as || ""} onChange={(e) => set("trading_as", e.target.value)} />
@@ -65,14 +66,23 @@ export function SettingsForm({ sections, onSaved, saveLabel = "Save settings" }:
             <Field label="Business address" htmlFor="addr" className="sm:col-span-2">
               <TextArea id="addr" rows={3} value={s.address || ""} onChange={(e) => set("address", e.target.value)} />
             </Field>
+            <Field label="Contact person" htmlFor="cp">
+              <TextInput id="cp" value={s.contact_person || ""} onChange={(e) => set("contact_person", e.target.value)} />
+            </Field>
             <Field label="Phone" htmlFor="ph">
               <TextInput id="ph" type="tel" value={s.phone || ""} onChange={(e) => set("phone", e.target.value)} />
+            </Field>
+            <Field label="Alternative phone" htmlFor="ph2">
+              <TextInput id="ph2" type="tel" value={s.phone_alt || ""} onChange={(e) => set("phone_alt", e.target.value)} />
             </Field>
             <Field label="Email" htmlFor="em">
               <TextInput id="em" type="email" value={s.email || ""} onChange={(e) => set("email", e.target.value)} />
             </Field>
-            <Field label="Website" htmlFor="web" className="sm:col-span-2">
+            <Field label="Website" htmlFor="web">
               <TextInput id="web" value={s.website || ""} onChange={(e) => set("website", e.target.value)} />
+            </Field>
+            <Field label="Supplier / vendor numbers" htmlFor="vendor" className="sm:col-span-2" hint="Printed under your details on quotes and invoices, e.g. GDE or CSD supplier numbers. One per line.">
+              <TextArea id="vendor" rows={2} value={s.vendor_numbers || ""} onChange={(e) => set("vendor_numbers", e.target.value)} />
             </Field>
           </div>
         </Card>
@@ -82,15 +92,32 @@ export function SettingsForm({ sections, onSaved, saveLabel = "Save settings" }:
         <Card title="Logo and branding">
           <div className="flex items-center gap-4">
             <div className="flex h-20 w-32 items-center justify-center overflow-hidden rounded-xl border border-dashed border-slate-300 bg-slate-50">
-              {logoUrl ? <img src={logoUrl} alt="Logo" className="max-h-full max-w-full object-contain" /> : <span className="text-xs text-slate-400">No logo</span>}
+              {logoUrl ? (
+                <img src={logoUrl} alt="Logo" className="max-h-full max-w-full object-contain" />
+              ) : s.use_default_logo !== false ? (
+                <img src={DEFAULT_LOGO_URL} alt="Logo" className="max-h-full max-w-full object-contain" />
+              ) : (
+                <span className="text-xs text-slate-400">No logo</span>
+              )}
             </div>
             <div className="flex flex-col gap-2">
               <Button variant="secondary" onClick={() => fileRef.current?.click()}>
-                {logo ? "Change logo" : "Upload logo"}
+                {logo || s.use_default_logo !== false ? "Change logo" : "Upload logo"}
               </Button>
-              {logo && (
-                <Button variant="ghost" onClick={() => set("logo_id", null)}>
+              {(logo || s.use_default_logo !== false) && (
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    if (logo) set("logo_id", null);
+                    else set("use_default_logo", false);
+                  }}
+                >
                   Remove logo
+                </Button>
+              )}
+              {!logo && s.use_default_logo === false && (
+                <Button variant="ghost" onClick={() => set("use_default_logo", true)}>
+                  Use company logo
                 </Button>
               )}
             </div>

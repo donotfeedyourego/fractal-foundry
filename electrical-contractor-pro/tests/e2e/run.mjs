@@ -37,7 +37,13 @@ const context = await browser.newContext({
 const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
-page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") && errors.push(`console: ${m.text()}`));
+// While the test deliberately cuts the network, Next.js link prefetches fail by design; ignore only those.
+let offline = false;
+page.on("console", (m) => {
+  if (m.type() !== "error" || m.text().includes("favicon")) return;
+  if (offline && m.text().includes("Failed to load resource")) return;
+  errors.push(`console: ${m.text()}`);
+});
 page.on("dialog", (d) => d.accept());
 
 let step = 0;
@@ -106,9 +112,17 @@ try {
 
   await check("business setup validates VAT number and saves", async () => {
     await shot("01-setup");
-    await field("Business name *").fill("Mokoena Electrical");
+    // Business card details come pre-filled from src/lib/business-profile.ts
+    assert.equal(await field("Business name *").inputValue(), "Prosperous Initiative Minds cc");
+    assert.equal(await field("Company registration number").inputValue(), "2009/048826/23");
+    assert.equal(await field("Contact person").inputValue(), "Nhlakaniphoyezwe Sabata Zulu");
+    assert.equal(await field("Alternative phone").inputValue(), "081 593 0070");
+    assert.match(await field("Supplier / vendor numbers").inputValue(), /1100 173760/);
+    await page.waitForFunction(() => {
+      const img = document.querySelector('img[alt="Logo"]');
+      return img && img.complete && img.naturalWidth > 100;
+    }, null, { timeout: 5000 });
     await field("Business address").fill("12 Voltage Road\nPinetown\n3610");
-    await field("Phone").fill("082 555 1234");
     await page.getByLabel("Registered for VAT").check({ force: true });
     await field("VAT registration number *").fill("123");
     await page.getByRole("button", { name: "Save and continue" }).click();
@@ -447,6 +461,7 @@ try {
     });
     await page.reload();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    offline = true;
     await context.setOffline(true);
     await page.goto(jobUrl);
     await page.getByText("DB board tripping").first().waitFor();
@@ -456,6 +471,8 @@ try {
     await page.goto(BASE + "/jobs/new/");
     await page.getByRole("heading", { name: "New job" }).waitFor();
     await context.setOffline(false);
+    await page.waitForTimeout(500);
+    offline = false;
   });
 
   await check("sign out, wrong password rejected, sign back in", async () => {

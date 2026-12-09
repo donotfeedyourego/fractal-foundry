@@ -135,7 +135,7 @@ function Inner() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Customer & site">
-          <Link href={`/customers/view/?id=${customer?.id}`} className="text-lg font-semibold text-electric-700">
+          <Link href={`/customers/view/?id=${job.customer_id}`} className="text-lg font-semibold text-electric-700">
             {customer?.name}
           </Link>
           <dl className="mt-1 divide-y divide-slate-100">
