@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0a1224;
+  --color-navy-900: #0f1b33;
+  --color-navy-800: #172645;
+  --color-navy-700: #22355c;
+  --color-charcoal: #2b2f36;
+  --color-electric-50: #ecf5ff;
+  --color-electric-100: #d6e9ff;
+  --color-electric-400: #4da3ff;
+  --color-electric-500: #1f7cf0;
+  --color-electric-600: #1663c9;
+  --color-electric-700: #124f9f;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #f3f5f9;
+  color: #1b2230;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overflow-x: clip; /* never allow sideways scrolling on phones */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer components {
+/* Large tap targets for gloved / busy hands on site */
+.input {
+  @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-electric-500 focus:ring-4 focus:ring-electric-100 disabled:bg-slate-100;
+}
+textarea.input {
+  min-height: 6rem;
+}
+select.input {
+  @apply appearance-none bg-no-repeat pr-10;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+}
+.card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,27,51,0.06)];
+}
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.25rem);
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

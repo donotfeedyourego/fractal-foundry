@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Electrical Contractor Pro",
+  "short_name": "Contractor Pro",
+  "description": "Jobs, quotes, invoices, expenses and customers for an electrical contracting business.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1b33",
+  "theme_color": "#0f1b33",
+  "categories": ["business", "productivity", "finance"],
+  "lang": "en-ZA",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "New job", "url": "/jobs/new/" },
+    { "name": "Record expense", "url": "/expenses/edit/" },
+    { "name": "New invoice", "url": "/invoices/edit/" }
+  ]
+}
