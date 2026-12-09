@@ -1,5 +1,6 @@
 // All writes go through here so that every change is timestamped, flagged for
 // sync and the business automations run consistently.
+import { DEMO, STORAGE_PREFIX } from "./deploy";
 import { db, type SyncTable } from "./db";
 import { loadSettings } from "./settings";
 import { addDays, nowISO, todayISO, uuid } from "./format";
@@ -324,6 +325,11 @@ export async function attachmentsFor(entity_type: EntityType, entity_id: string)
 /** Completely removes local data (used by "erase this device"). */
 export async function eraseLocalData() {
   await db.delete();
-  if (typeof localStorage !== "undefined") localStorage.clear();
-  if (typeof sessionStorage !== "undefined") sessionStorage.clear();
+  // Only this app's keys: other apps may share the same web address (e.g. GitHub Pages).
+  for (const store of [globalThis.localStorage, globalThis.sessionStorage]) {
+    if (!store) continue;
+    Object.keys(store)
+      .filter((k) => k.startsWith(STORAGE_PREFIX + "_") || (!DEMO && k.startsWith("sb-")))
+      .forEach((k) => store.removeItem(k));
+  }
 }

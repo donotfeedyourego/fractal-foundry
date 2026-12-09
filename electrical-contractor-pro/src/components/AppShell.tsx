@@ -11,6 +11,8 @@ import { useSettings } from "@/lib/hooks";
 import { fmtDateTime } from "@/lib/format";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
+import { BASE_PATH, DEMO } from "@/lib/deploy";
+import { ensureDemo, resetDemo } from "@/lib/demo";
 
 interface Ctx {
   session: AppSession | null;
@@ -28,6 +30,25 @@ const NAV: { href: string; label: string; icon: IconName; need?: "finance" | "cu
   { href: "/finance/", label: "Finance", icon: "wallet", need: "finance" },
   { href: "/more/", label: "More", icon: "more" },
 ];
+
+function DemoBanner() {
+  const [confirm, setConfirm] = useState(false);
+  return (
+    <div className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" data-testid="demo-banner">
+      <p>
+        <strong>Demo version.</strong> Records marked [SAMPLE] are made up to show how the app works. Anything you add stays on this device
+        only and is not sent anywhere.
+      </p>
+      <button
+        type="button"
+        className="mt-2 font-semibold text-amber-900 underline"
+        onClick={() => (confirm ? void resetDemo() : setConfirm(true))}
+      >
+        {confirm ? "Tap again to wipe the demo and start over" : "Start the demo over"}
+      </button>
+    </div>
+  );
+}
 
 function isActive(path: string, href: string) {
   if (href === "/") return path === "/";
@@ -52,6 +73,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
+      await ensureDemo();
       setSession(await currentSession());
     } catch {
       setSession(null);
@@ -104,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register(`${BASE_PATH}/sw.js`, { scope: `${BASE_PATH}/` }).catch(() => {});
     }
   }, []);
 
@@ -177,6 +199,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Icon name="search" className="h-4 w-4" /> Search everything…
               </Link>
             </div>
+            {DEMO && <DemoBanner />}
             {children}
           </main>
 

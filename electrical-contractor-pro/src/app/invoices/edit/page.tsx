@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { PageHeader } from "@/components/ui";
 import { DocEditor } from "@/components/DocEditor";
@@ -36,9 +37,9 @@ function Inner() {
           !id && jobId && draft.quote_id ? (
             <span>
               Filled in from the accepted quotation ·{" "}
-              <a className="font-medium text-electric-600" href={`/invoices/edit/?jobId=${jobId}&source=job`}>
+              <Link className="font-medium text-electric-600" href={`/invoices/edit/?jobId=${jobId}&source=job`}>
                 use job labour &amp; materials instead
-              </a>
+              </Link>
             </span>
           ) : !id && jobId ? (
             "Filled in from the job's labour and materials used"

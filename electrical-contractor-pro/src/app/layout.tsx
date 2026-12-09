@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
+import { DEMO, asset } from "@/lib/deploy";
 
 export const metadata: Metadata = {
-  title: "Electrical Contractor Pro",
+  title: DEMO ? "Electrical Contractor Pro – Demo" : "Electrical Contractor Pro",
   description: "Jobs, quotes, invoices, expenses and customers for an electrical contracting business.",
-  manifest: "/manifest.webmanifest",
+  manifest: asset("/manifest.webmanifest"),
   appleWebApp: { capable: true, title: "Contractor Pro", statusBarStyle: "black-translucent" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  icons: { icon: asset("/icons/icon-192.png"), apple: asset("/icons/apple-touch-icon.png") },
 };
 
 export const viewport: Viewport = {

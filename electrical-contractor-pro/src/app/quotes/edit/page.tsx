@@ -1,4 +1,5 @@
 "use client";
+import { STORAGE_PREFIX } from "@/lib/deploy";
 import { useLiveQuery } from "dexie-react-hooks";
 import { PageHeader } from "@/components/ui";
 import { DocEditor } from "@/components/DocEditor";
@@ -20,7 +21,7 @@ function Inner() {
     const job = jobId ? await db.jobs.get(jobId) : undefined;
     const c = customerId ? await db.customers.get(customerId) : job ? await db.customers.get(job.customer_id) : undefined;
     const blank = await blankQuote(s, c, job);
-    const dup = duplicate ? sessionStorage.getItem("ecp_duplicate_quote") : null;
+    const dup = duplicate ? sessionStorage.getItem(`${STORAGE_PREFIX}_duplicate_quote`) : null;
     if (dup) {
       const src = JSON.parse(dup) as Quote;
       return { ...blank, description: src.description, lines: src.lines, discount: src.discount, terms: src.terms, payment_terms: src.payment_terms, notes: src.notes, po_number: src.po_number };

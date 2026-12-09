@@ -1,4 +1,5 @@
 "use client";
+import { STORAGE_PREFIX } from "@/lib/deploy";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -223,7 +224,7 @@ function Inner() {
           variant="secondary"
           icon="copy"
           onClick={async () => {
-            sessionStorage.setItem("ecp_duplicate_quote", JSON.stringify({ ...q, lines: q.lines.map((l) => ({ ...l, id: uuid() })) }));
+            sessionStorage.setItem(`${STORAGE_PREFIX}_duplicate_quote`, JSON.stringify({ ...q, lines: q.lines.map((l) => ({ ...l, id: uuid() })) }));
             router.push(`/quotes/edit/?customerId=${q.customer_id}&duplicate=1`);
           }}
         >

@@ -8,6 +8,7 @@ import { cloudEnabled, supabase } from "./supabase";
 import { loadSettings } from "./settings";
 import { uuid } from "./format";
 import type { Role } from "./types";
+import { STORAGE_PREFIX } from "./deploy";
 
 export interface AppSession {
   mode: "local" | "cloud";
@@ -29,7 +30,7 @@ interface LocalAccount {
   iterations: number;
 }
 
-const SESSION_KEY = "ecp_session";
+const SESSION_KEY = `${STORAGE_PREFIX}_session`;
 const ITERATIONS = 210_000;
 
 function b64(buf: ArrayBuffer | Uint8Array): string {
@@ -271,6 +272,12 @@ export function setLockMinutes(minutes: number) {
   } catch {
     /* ignore */
   }
+}
+
+/** Demo edition only: a password-free owner session that never locks. */
+export function startDemoSession() {
+  const session: AppSession = { mode: "local", userId: "demo", name: "Demo user", email: "", role: "owner" };
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ session, lastActive: Date.now(), lockMinutes: 0 }));
 }
 
 export async function signOut() {

@@ -14,6 +14,8 @@ import {
   localSignIn,
 } from "@/lib/auth";
 import { cloudEnabled } from "@/lib/supabase";
+import { DEMO } from "@/lib/deploy";
+import { ensureDemo } from "@/lib/demo";
 
 type Mode = "signin" | "create" | "reset" | "recovery";
 
@@ -34,6 +36,7 @@ function LoginInner() {
 
   useEffect(() => {
     void (async () => {
+      if (DEMO) await ensureDemo();
       if (await currentSession().catch(() => null)) return router.replace("/");
       if (cloudEnabled) setMode("signin");
       else setMode((await hasLocalAccount()) ? "signin" : "create");

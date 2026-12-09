@@ -46,6 +46,8 @@ select.input {
 }
 .card {
   @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,27,51,0.06)];
+  /* Cards sit in grids: without this a long line inside a card widens the whole page on a phone. */
+  min-width: 0;
 }
 }
 
