@@ -2,7 +2,7 @@
 // so the app works fully offline. The sync engine (sync.ts) mirrors these tables
 // to Supabase/PostgreSQL when the app is configured for the cloud.
 import Dexie, { type Table } from "dexie";
-import { DEMO, LITE } from "./deploy";
+import { BRANDED, DEMO, LITE } from "./deploy";
 import type {
   Attachment,
   Customer,
@@ -41,7 +41,8 @@ export class ContractorDB extends Dexie {
   meta!: Table<MetaRow, string>;
 
   constructor() {
-    super(DEMO ? "electrical-contractor-pro-demo" : LITE ? "electrical-contractor-pro-lite" : "electrical-contractor-pro");
+    // PIM keeps the original database name so their existing records stay where they are.
+    super(DEMO ? "electrical-contractor-pro-demo" : LITE ? "electrical-contractor-pro-lite" : BRANDED ? "electrical-contractor-pro" : "electrical-contractor-pro-generic");
     this.version(1).stores({
       customers: "id, ref_no, name, category, updated_at, _sync",
       vehicles: "id, customer_id, registration, _sync",

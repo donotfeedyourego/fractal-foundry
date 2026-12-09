@@ -9,9 +9,9 @@ const BASE = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
 const LITE = process.env.NEXT_PUBLIC_EDITION === "lite";
 // The full app is the Prosperous Initiative Minds system; its logo ships only with that edition.
-const BRANDED = !DEMO && !LITE;
+const BRANDED = !DEMO && !LITE && process.env.NEXT_PUBLIC_CLIENT === "pim";
 if (!BRANDED) rmSync(join(OUT, "brand"), { recursive: true, force: true });
-const PREFIX = DEMO ? "ecp-demo-" : LITE ? "ecp-lite-" : "ecp-app-";
+const PREFIX = DEMO ? "ecp-demo-" : LITE ? "ecp-lite-" : BRANDED ? "ecp-app-" : "ecp-pro-";
 const files = [];
 const hash = createHash("sha256");
 (function walk(dir) {

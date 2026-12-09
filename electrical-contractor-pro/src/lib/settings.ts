@@ -2,7 +2,7 @@ import { db } from "./db";
 import type { Settings } from "./types";
 import { nowISO } from "./format";
 import { BUSINESS_PROFILE } from "./business-profile";
-import { LITE } from "./deploy";
+import { BRANDED } from "./deploy";
 
 export const DEFAULT_SETTINGS: Settings = {
   id: "business",
@@ -34,8 +34,8 @@ export const DEFAULT_SETTINGS: Settings = {
   brand_color: "#1e3a8a",
   auto_lock_minutes: 30,
   onboarded: false,
-  // Lite is sold to any electrician, so it starts blank.
-  ...(LITE ? {} : BUSINESS_PROFILE),
+  // Only the Prosperous Initiative Minds system starts with their details; the products start blank.
+  ...(BRANDED ? BUSINESS_PROFILE : {}),
 };
 
 export async function loadSettings(): Promise<Settings> {

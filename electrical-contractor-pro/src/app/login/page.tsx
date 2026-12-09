@@ -195,6 +195,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <p className="mt-6 max-w-sm text-center text-xs text-slate-400">
         {cloudEnabled ? "Cloud sync enabled. Data is encrypted in transit and access-controlled per business." : "Device mode: data stays on this device. Export regular backups from Settings → Data."}
       </p>
+      {!BRANDED && <p className="mt-2 text-center text-[11px] uppercase tracking-[0.24em] text-slate-400">by Opulon Options International</p>}
     </div>
   );
 }
