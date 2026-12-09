@@ -5,6 +5,7 @@ import { Card, PageHeader, SearchBox } from "@/components/ui";
 import { Icon, type IconName } from "@/components/Icon";
 import { useSettings } from "@/lib/hooks";
 import { InstallApp } from "@/components/InstallApp";
+import { LITE } from "@/lib/deploy";
 
 const GUIDES: { href: string; icon: IconName; title: string; body: string }[] = [
   { href: "/customers/edit/", icon: "users", title: "1. Add your clients", body: "Schools, bus companies, homes and businesses. Save contact people, site access notes and PO numbers." },
@@ -15,7 +16,9 @@ const GUIDES: { href: string; icon: IconName; title: string; body: string }[] = 
   { href: "/reports/", icon: "chart", title: "6. Reports for your accountant", body: "Profit & loss, debtors and VAT summaries, exported to Excel, CSV or PDF." },
 ];
 
-const FAQ: { q: string; a: React.ReactNode }[] = [
+const LITE_GUIDES = new Set(["/customers/edit/", "/quotes/edit/", "/invoices/edit/"]);
+
+const FAQ: { q: string; a: React.ReactNode; full?: boolean }[] = [
   {
     q: "Does the app work without signal?",
     a: "Yes. Everything is saved on the phone first, so you can capture jobs, photos, quotes and expenses with no connection. When cloud sync is set up, changes upload automatically once you are back online. The cloud icon at the top shows what is still waiting.",
@@ -39,6 +42,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    full: true,
     q: "How do I add staff who log in themselves?",
     a: "Staff logins need cloud sync. In your Supabase project, invite the person under Authentication, then set their role (owner, office, technician or viewer) in the profiles table. Technicians see jobs and clients but not money; viewers can look but not change anything.",
   },
@@ -51,6 +55,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    full: true,
     q: "Is a job report a Certificate of Compliance?",
     a: "No. Job reports and client signatures in this app are records of the work done. A Certificate of Compliance (CoC) must still be issued on the official form by a registered person, as the regulations require. The app can store a copy of a CoC you issued under Documents.",
   },
@@ -66,7 +71,7 @@ export default function HelpPage() {
   const [installed, setInstalled] = useState(false);
   useEffect(() => setInstalled(window.matchMedia("(display-mode: standalone)").matches), []);
   const t = q.toLowerCase();
-  const faq = FAQ.filter((f) => !t || f.q.toLowerCase().includes(t) || (typeof f.a === "string" && f.a.toLowerCase().includes(t)));
+  const faq = FAQ.filter((f) => !(LITE && f.full)).filter((f) => !t || f.q.toLowerCase().includes(t) || (typeof f.a === "string" && f.a.toLowerCase().includes(t)));
 
   return (
     <div>
@@ -74,13 +79,13 @@ export default function HelpPage() {
       <InstallApp className="mb-4" />
       <Card title="Getting started" className="mb-4">
         <div className="grid gap-2 sm:grid-cols-2">
-          {GUIDES.map((g) => (
+          {GUIDES.filter((g) => !LITE || LITE_GUIDES.has(g.href)).map((g, i) => (
             <Link key={g.href} href={g.href} className="press flex gap-3 rounded-2xl border border-slate-200 p-3 hover:border-electric-400">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-electric-100 text-electric-600">
                 <Icon name={g.icon} className="h-5 w-5" />
               </span>
               <span className="min-w-0">
-                <span className="block text-sm font-semibold text-ink">{g.title}</span>
+                <span className="block text-sm font-semibold text-ink">{LITE ? `${i + 1}. ${g.title.replace(/^\d+\. /, "")}` : g.title}</span>
                 <span className="block text-xs text-slate-500">{g.body}</span>
               </span>
             </Link>

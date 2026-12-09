@@ -16,7 +16,7 @@ import {
 import { cloudEnabled } from "@/lib/supabase";
 import { BrandMark } from "@/components/BrandMark";
 import { InstallApp } from "@/components/InstallApp";
-import { DEMO } from "@/lib/deploy";
+import { APP_NAME, DEMO } from "@/lib/deploy";
 import { ensureDemo } from "@/lib/demo";
 
 type Mode = "signin" | "create" | "reset" | "recovery";
@@ -178,7 +178,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="page-enter mb-7 flex items-center gap-3.5">
         <BrandMark size={52} />
         <div>
-          <div className="text-lg font-semibold leading-tight tracking-tight text-ink">Electrical Contractor Pro</div>
+          <div className="text-lg font-semibold leading-tight tracking-tight text-ink">{APP_NAME}</div>
           <div className="text-sm text-slate-500">Business management workspace</div>
         </div>
       </div>

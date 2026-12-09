@@ -7,7 +7,8 @@ import { join, relative } from "node:path";
 const OUT = "out";
 const BASE = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
-const PREFIX = DEMO ? "ecp-demo-" : "ecp-app-";
+const LITE = process.env.NEXT_PUBLIC_EDITION === "lite";
+const PREFIX = DEMO ? "ecp-demo-" : LITE ? "ecp-lite-" : "ecp-app-";
 const files = [];
 const hash = createHash("sha256");
 (function walk(dir) {
@@ -86,6 +87,12 @@ m.shortcuts = (m.shortcuts || []).map((x) => ({ ...x, url: fix(x.url) }));
 if (DEMO) {
   m.name = "Electrical Contractor Pro (Demo)";
   m.short_name = "Contractor Demo";
+}
+if (LITE) {
+  m.name = "Electrical Contractor Pro Lite";
+  m.short_name = "Contractor Lite";
+  m.description = "Clients, quotations, invoices and payments for an electrical contracting business.";
+  m.shortcuts = [{ name: "New quotation", url: fix("/quotes/edit/") }, { name: "New invoice", url: fix("/invoices/edit/") }, { name: "New client", url: fix("/customers/new/") }];
 }
 writeFileSync(manifestPath, JSON.stringify(m, null, 2));
 console.log(`sw.js: ${files.length} files precached (version ${version})`);

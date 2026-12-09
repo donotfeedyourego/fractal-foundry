@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { LITE } from "@/lib/deploy";
 import { Badge, Chips, EmptyState, LinkButton, List, ListRow, PageHeader, SearchBox } from "@/components/ui";
 import { useAll, useToday } from "@/lib/hooks";
 import { invoiceBalance } from "@/lib/calc";
@@ -53,7 +54,7 @@ export default function CustomersPage() {
               subtitle={[c.ref_no, c.contact_person, c.phone].filter(Boolean).join(" · ")}
               right={
                 <div className="text-xs text-slate-500">
-                  <div>{jobs} job{jobs === 1 ? "" : "s"}</div>
+                  {!LITE && <div>{jobs} job{jobs === 1 ? "" : "s"}</div>}
                   {owing > 0 && <div className="tabular font-semibold text-amber-700">{money(owing)} due</div>}
                 </div>
               }

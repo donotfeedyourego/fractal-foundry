@@ -7,12 +7,13 @@ import { useSession } from "@/components/AppShell";
 import { can, changeLocalPassword, cloudSetPassword } from "@/lib/auth";
 import { ROLE_LABELS } from "@/lib/types";
 import { Icon } from "@/components/Icon";
+import { LITE } from "@/lib/deploy";
 
 const TABS: { value: string; label: string; sections: SettingsSection[] }[] = [
   { value: "business", label: "Business", sections: ["business", "branding"] },
   { value: "tax", label: "Tax & banking", sections: ["tax", "banking"] },
   { value: "documents", label: "Documents", sections: ["numbering", "terms"] },
-  { value: "rates", label: "Rates & team", sections: ["rates", "team"] },
+  LITE ? { value: "rates", label: "Rates", sections: ["rates"] } : { value: "rates", label: "Rates & team", sections: ["rates", "team"] },
   { value: "security", label: "Security", sections: ["security"] },
 ];
 
@@ -27,6 +28,7 @@ export default function SettingsPage() {
       <Chips value={tab} onChange={setTab} options={TABS} />
       <SettingsForm key={tab} sections={current.sections} />
       {tab === "security" && <PasswordCard />}
+      {LITE && <LitePlanCard />}
       {tab === "security" && (
         <Link href="/data/" className="card mt-4 flex items-center gap-3 p-4 font-medium text-ink">
           <Icon name="shield" className="text-electric-600" /> Backups, data export and sync
@@ -34,6 +36,35 @@ export default function SettingsPage() {
         </Link>
       )}
     </div>
+  );
+}
+
+/** Lite: what the plan covers, and how to move up without re-typing anything. */
+function LitePlanCard() {
+  return (
+    <Card title="Your plan: Lite" className="mt-4">
+      <div id="plan" className="space-y-3 text-sm text-slate-600">
+        <p>Lite covers clients, quotations, invoices, payments and your price list – everything you need to quote and get paid.</p>
+        <p>
+          The full Electrical Contractor Pro app adds jobs and work orders, a schedule, photos and client sign-off, expenses and profit per job, staff, suppliers, reports and
+          cloud sync between phones.
+        </p>
+        <p className="font-medium text-ink">To upgrade, nothing is re-typed:</p>
+        <ol className="list-decimal space-y-1 pl-5">
+          <li>
+            Download a backup under <Link href="/data/" className="font-semibold text-electric-600">Data &amp; backup</Link>.
+          </li>
+          <li>Open the full app link from your provider and create your login.</li>
+          <li>Restore the backup there. Your clients, quotations, invoices and payments come across as they are.</li>
+        </ol>
+        <p>
+          Ask your provider for an upgrade:{" "}
+          <a href="mailto:opulonoptions@gmail.com?subject=Upgrade%20from%20Electrical%20Contractor%20Pro%20Lite" className="font-semibold text-electric-600">
+            opulonoptions@gmail.com
+          </a>
+        </p>
+      </div>
+    </Card>
   );
 }
 

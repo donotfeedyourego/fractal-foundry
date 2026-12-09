@@ -12,13 +12,188 @@ import { docTotals, expenseNet, invoiceBalance, invoiceStatus, jobCosting, jobVa
 import { buildActivity, isActiveJob } from "@/lib/insights";
 import { ActivityList, ScheduleRow } from "@/components/Feed";
 import type { Job } from "@/lib/types";
+import { LITE } from "@/lib/deploy";
 
 const prevMonth = (month: string) => {
   const [y, m] = month.split("-").map(Number);
   return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
 };
 
-export default function Dashboard() {
+export default function Home() {
+  return LITE ? <LiteHome /> : <Dashboard />;
+}
+
+/** Lite home: what is owed, what came in, and the quotes waiting on an answer. */
+function LiteHome() {
+  const { session } = useSession();
+  const s = useSettings();
+  const today = useToday();
+  const data = useBizData();
+  const d = useMemo(() => {
+    if (!data) return null;
+    const { customers, quotes, invoices, payments } = data;
+    const month = today.slice(0, 7);
+    const cust = new Map(customers.map((c) => [c.id, c]));
+    const open = invoices.map((i) => ({ i, st: invoiceStatus(i, payments, today), bal: invoiceBalance(i, payments) })).filter((x) => x.bal > 0 && x.st !== "Cancelled");
+    const overdue = open.filter((x) => x.st === "Overdue");
+    const pendingQ = quotes.map((q) => ({ q, st: quoteStatus(q, today) })).filter((x) => ["Draft", "Sent", "Viewed"].includes(x.st));
+    const expiring = pendingQ.filter((x) => x.st !== "Draft" && x.q.expiry_date >= today && x.q.expiry_date <= addDays(today, 7));
+    return {
+      cust,
+      open,
+      overdue,
+      pendingQ,
+      expiring,
+      invoiced: invoices.filter((i) => !i.cancelled && i.issue_date.startsWith(month)).reduce((a, i) => a + docTotals(i).total, 0),
+      received: payments.filter((p) => p.date.startsWith(month)).reduce((a, p) => a + p.amount, 0),
+      recent: [...invoices].sort((a, b) => b.issue_date.localeCompare(a.issue_date) || b.created_at.localeCompare(a.created_at)).slice(0, 5),
+      payments,
+      empty: customers.length === 0,
+    };
+  }, [data, today]);
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const first = session?.name?.split(" ")[0];
+
+  return (
+    <div className="space-y-5">
+      <section className="card overflow-hidden p-6 md:p-8">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(231,150,80,0.22),transparent_65%)]" />
+        <p className="eyebrow">{new Date(today + "T12:00:00").toLocaleDateString("en-ZA", { weekday: "long", day: "numeric", month: "long" })}</p>
+        <h1 className="mt-2 text-[28px] font-semibold leading-tight tracking-tight text-ink md:text-[34px]">
+          {greet}
+          {first ? `, ${first}` : ""}.
+        </h1>
+        <p className="mt-1 text-[15px] text-slate-500">Quote it, invoice it, get paid.</p>
+        <div className="mt-6 grid gap-2.5 sm:flex sm:flex-wrap">
+          <QuickAction href="/quotes/edit/" icon="quote" label="Create quotation" primary />
+          <QuickAction href="/invoices/edit/" icon="receipt" label="Generate invoice" />
+          <QuickAction href="/customers/new/" icon="users" label="Add new client" />
+        </div>
+      </section>
+
+      {!d ? (
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {Array.from({ length: 4 }, (_, i) => (
+            <div key={i} className="card space-y-3 p-5">
+              <Skeleton className="h-3 w-1/2" />
+              <Skeleton className="h-7 w-3/4" />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          {(d.overdue.length > 0 || d.expiring.length > 0) && (
+            <div className="grid gap-2 md:grid-cols-2">
+              {d.overdue.length > 0 && (
+                <Attention href="/invoices/?status=Overdue" tone="red" icon="alert">
+                  {d.overdue.length} overdue invoice{d.overdue.length === 1 ? "" : "s"} · {money(d.overdue.reduce((a, x) => a + x.bal, 0))} outstanding
+                </Attention>
+              )}
+              {d.expiring.length > 0 && (
+                <Attention href="/quotes/?status=pending" tone="amber" icon="quote">
+                  {d.expiring.length} quotation{d.expiring.length === 1 ? "" : "s"} expiring this week – follow up
+                </Attention>
+              )}
+            </div>
+          )}
+
+          <section>
+            <h2 className="eyebrow mb-3 px-1">Your money</h2>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <Stat icon="receipt" label="Owed to you" value={money(d.open.reduce((a, x) => a + x.bal, 0))} sub={`${d.open.length} unpaid invoice${d.open.length === 1 ? "" : "s"}`} href="/invoices/?status=open" testid="stat-outstanding" />
+              <Stat icon="check" label="Received this month" value={money(d.received)} sub="payments recorded" href="/invoices/" testid="stat-received" />
+              <Stat icon="trend" label="Invoiced this month" value={money(d.invoiced)} sub={s.vat_registered ? "including VAT" : undefined} href="/invoices/" testid="stat-revenue" />
+              <Stat icon="quote" label="Quotes waiting" value={String(d.pendingQ.length)} sub={money(d.pendingQ.reduce((a, x) => a + docTotals(x.q).total, 0))} href="/quotes/?status=pending" testid="stat-pending-quotes" />
+            </div>
+          </section>
+
+          {d.empty ? (
+            <Card title="Get started in three steps">
+              <ol className="space-y-2">
+                {[
+                  ["/settings/", "Check your business details", "Name, phone, bank details and VAT appear on every quote and invoice."],
+                  ["/customers/new/", "Add your first client", "Name and phone number is enough to start."],
+                  ["/quotes/edit/", "Send your first quotation", "Build it, then send the PDF by WhatsApp or email."],
+                ].map(([href, t, sub], i) => (
+                  <li key={href}>
+                    <Link href={href} className="press flex items-center gap-3 rounded-2xl border border-slate-200 p-3 hover:border-electric-400">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-electric-100 text-sm font-bold text-electric-600">{i + 1}</span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold text-ink">{t}</span>
+                        <span className="block text-xs text-slate-500">{sub}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </Card>
+          ) : (
+            <section className="grid gap-3 lg:grid-cols-2">
+              <Card title="Latest invoices">
+                {d.recent.length === 0 ? (
+                  <p className="text-sm text-slate-500">No invoices yet. Accept a quotation or tap Generate invoice.</p>
+                ) : (
+                  <ul className="divide-y divide-slate-100">
+                    {d.recent.map((i) => {
+                      const bal = invoiceBalance(i, d.payments);
+                      return (
+                        <li key={i.id}>
+                          <Link href={`/invoices/view/?id=${i.id}`} className="flex items-center justify-between gap-3 py-2.5">
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-semibold text-ink">
+                                {i.invoice_number} · {d.cust.get(i.customer_id)?.name || "Client"}
+                              </span>
+                              <span className="block text-xs text-slate-500">{fmtDate(i.issue_date)}</span>
+                            </span>
+                            <span className="flex shrink-0 flex-col items-end gap-1">
+                              <span className="tabular text-sm font-semibold text-ink">{money(docTotals(i).total)}</span>
+                              <Badge>{invoiceStatus(i, d.payments, today)}</Badge>
+                              {bal > 0 && bal < docTotals(i).total && <span className="tabular text-[11px] text-slate-500">{money(bal)} due</span>}
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </Card>
+              <Card title="Quotations waiting for an answer">
+                {d.pendingQ.length === 0 ? (
+                  <p className="text-sm text-slate-500">Nothing waiting. Sent quotations show here until the client accepts or declines.</p>
+                ) : (
+                  <ul className="divide-y divide-slate-100">
+                    {d.pendingQ
+                      .sort((a, b) => a.q.expiry_date.localeCompare(b.q.expiry_date))
+                      .slice(0, 5)
+                      .map(({ q, st }) => (
+                        <li key={q.id}>
+                          <Link href={`/quotes/view/?id=${q.id}`} className="flex items-center justify-between gap-3 py-2.5">
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-semibold text-ink">
+                                {q.quote_number} · {d.cust.get(q.customer_id)?.name || "Client"}
+                              </span>
+                              <span className="block text-xs text-slate-500">Valid until {fmtDate(q.expiry_date)}</span>
+                            </span>
+                            <span className="flex shrink-0 flex-col items-end gap-1">
+                              <span className="tabular text-sm font-semibold text-ink">{money(docTotals(q).total)}</span>
+                              <Badge>{st}</Badge>
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                )}
+              </Card>
+            </section>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function Dashboard() {
   const { session } = useSession();
   const s = useSettings();
   const today = useToday();

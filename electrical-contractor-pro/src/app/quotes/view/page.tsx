@@ -1,5 +1,6 @@
 "use client";
 import { STORAGE_PREFIX } from "@/lib/deploy";
+import { LITE } from "@/lib/deploy";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -60,7 +61,7 @@ function Inner() {
     const j = await acceptQuote(q!.id, sigInfo);
     setAcceptOpen(false);
     setSigning(false);
-    toast(`Accepted · job ${j.job_number} is ready`);
+    toast(LITE ? "Accepted · ready to invoice" : `Accepted · job ${j.job_number} is ready`);
   }
 
   return (
@@ -139,7 +140,7 @@ function Inner() {
             </p>
             {sigUrl && <img src={sigUrl} alt="Acceptance signature" className="h-20 rounded-xl border border-slate-200 p-2" />}
             <div className="grid gap-2 sm:grid-cols-2">
-              {job ? (
+              {LITE ? null : job ? (
                 <LinkButton href={`/jobs/view/?id=${job.id}`} variant="secondary" icon="jobs">
                   Open job {job.job_number}
                 </LinkButton>
@@ -162,7 +163,7 @@ function Inner() {
         ) : (
           <div className="space-y-2">
             <p className="text-sm text-slate-600">
-              {status === "Expired" ? "This quotation has expired. Edit the dates to re-issue it, or mark the outcome." : "When the customer accepts, a job is created automatically – no re-typing."}
+              {status === "Expired" ? "This quotation has expired. Edit the dates to re-issue it, or mark the outcome." : LITE ? "When the customer accepts, turn this quotation into an invoice in one tap – no re-typing." : "When the customer accepts, a job is created automatically – no re-typing."}
             </p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <Button variant="success" icon="check" onClick={() => setAcceptOpen(true)}>
@@ -194,7 +195,7 @@ function Inner() {
             <KV label="Valid until">{fmtDate(q.expiry_date)}</KV>
             <KV label="Sent">{q.sent_at ? fmtDateTime(q.sent_at) : undefined}</KV>
             <KV label="Order no.">{q.po_number}</KV>
-            <KV label="Job">{job ? <Link className="text-electric-700" href={`/jobs/view/?id=${job.id}`}>{job.job_number}</Link> : undefined}</KV>
+            <KV label="Job">{!LITE && job ? <Link className="text-electric-700" href={`/jobs/view/?id=${job.id}`}>{job.job_number}</Link> : undefined}</KV>
             <KV label="Scope">{q.description}</KV>
           </dl>
         </Card>

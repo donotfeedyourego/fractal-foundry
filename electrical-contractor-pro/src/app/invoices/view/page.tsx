@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { LITE } from "@/lib/deploy";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Badge, Button, Card, Field, KV, Modal, MoneyInput, Select, SyncBadge, TextInput, useToast } from "@/components/ui";
@@ -173,7 +174,7 @@ function Inner() {
             </KV>
             <KV label="Invoice date">{fmtDate(inv.issue_date)}</KV>
             <KV label="Due date">{fmtDate(inv.due_date)}</KV>
-            <KV label="Job">{job ? <Link className="text-electric-700" href={`/jobs/view/?id=${job.id}`}>{job.job_number}</Link> : undefined}</KV>
+            <KV label="Job">{!LITE && job ? <Link className="text-electric-700" href={`/jobs/view/?id=${job.id}`}>{job.job_number}</Link> : undefined}</KV>
             <KV label="Quotation">{inv.quote_id ? <Link className="text-electric-700" href={`/quotes/view/?id=${inv.quote_id}`}>View</Link> : undefined}</KV>
             <KV label="Order no.">{inv.po_number}</KV>
             <KV label="Sent">{inv.sent_at ? fmtDateTime(inv.sent_at) : undefined}</KV>

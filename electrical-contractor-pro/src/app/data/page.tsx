@@ -13,6 +13,7 @@ import { subscribeSync, syncNow, type SyncStatus } from "@/lib/sync";
 import { hasSampleData, removeSampleData } from "@/lib/sample";
 import { eraseLocalData } from "@/lib/repo";
 import { can } from "@/lib/auth";
+import { LITE } from "@/lib/deploy";
 
 export default function DataPage() {
   const toast = useToast();
@@ -93,7 +94,9 @@ export default function DataPage() {
         </p>
         {counts && (
           <p className="mt-1 text-xs text-slate-500">
-            {counts.customers} customers · {counts.jobs} jobs · {counts.quotes} quotes · {counts.invoices} invoices · {counts.payments} payments · {counts.expenses} expenses · {counts.attachments} files
+            {LITE
+              ? `${counts.customers} clients · ${counts.quotes} quotes · ${counts.invoices} invoices · ${counts.payments} payments`
+              : `${counts.customers} customers · ${counts.jobs} jobs · ${counts.quotes} quotes · ${counts.invoices} invoices · ${counts.payments} payments · ${counts.expenses} expenses · ${counts.attachments} files`}
           </p>
         )}
         <div className="mt-3 grid gap-2 sm:grid-cols-2">

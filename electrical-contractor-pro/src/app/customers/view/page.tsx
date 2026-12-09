@@ -15,6 +15,7 @@ import { statementPdf } from "@/lib/pdf";
 import { getBranding } from "@/lib/branding";
 import { emailLink, safeFileName, shareFile, whatsappLink } from "@/lib/files";
 import { can } from "@/lib/auth";
+import { LITE } from "@/lib/deploy";
 import { CUSTOMER_CATEGORIES, type Customer, type Invoice, type Job, type Payment, type Quote, type Vehicle } from "@/lib/types";
 
 function Inner() {
@@ -42,8 +43,8 @@ function Inner() {
   const cat = CUSTOMER_CATEGORIES.find((x) => x.value === c.category)?.label;
   const tabs = [
     { value: "overview", label: "Overview" },
-    { value: "jobs", label: "Jobs", count: jobs.length },
-    ...(c.category === "bus" || vehicles.length ? [{ value: "vehicles", label: "Buses", count: vehicles.length }] : []),
+    ...(LITE ? [] : [{ value: "jobs", label: "Jobs", count: jobs.length }]),
+    ...(!LITE && (c.category === "bus" || vehicles.length) ? [{ value: "vehicles", label: "Buses", count: vehicles.length }] : []),
     ...(finance
       ? [
           { value: "quotes", label: "Quotes", count: quotes.length },
@@ -81,7 +82,7 @@ function Inner() {
           </Link>
         }
       />
-      <div className="mb-4 grid grid-cols-4 gap-2">
+      <div className={`mb-4 grid gap-2 ${LITE ? "grid-cols-3" : "grid-cols-4"}`}>
         <a href={c.phone ? `tel:${c.phone}` : undefined} className={`card flex flex-col items-center gap-1 py-3 text-xs font-semibold ${c.phone ? "text-ink" : "pointer-events-none text-slate-300"}`}>
           <Icon name="phone" /> Call
         </a>
@@ -96,14 +97,16 @@ function Inner() {
         <a href={c.email ? emailLink(c.email, "", "") : undefined} className={`card flex flex-col items-center gap-1 py-3 text-xs font-semibold ${c.email ? "text-ink" : "pointer-events-none text-slate-300"}`}>
           <Icon name="mail" /> Email
         </a>
-        <Link href={`/messages/?customer=${c.id}`} className="card flex flex-col items-center gap-1 py-3 text-xs font-semibold text-electric-600">
+        {!LITE && <Link href={`/messages/?customer=${c.id}`} className="card flex flex-col items-center gap-1 py-3 text-xs font-semibold text-electric-600">
           <Icon name="message" /> Message
-        </Link>
+        </Link>}
       </div>
-      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <LinkButton href={`/jobs/new/?customerId=${c.id}`} icon="plus">
-          Job
-        </LinkButton>
+      <div className={`mb-4 grid grid-cols-2 gap-2 ${LITE ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
+        {!LITE && (
+          <LinkButton href={`/jobs/new/?customerId=${c.id}`} icon="plus">
+            Job
+          </LinkButton>
+        )}
         {finance && (
           <LinkButton href={`/quotes/edit/?customerId=${c.id}`} variant="secondary" icon="quote">
             Quote
@@ -163,7 +166,7 @@ function Inner() {
               <KV label="Customer since">{fmtDate(c.created_at)}</KV>
             </dl>
           </Card>
-          <Card title="Recent service history">
+          {!LITE && <Card title="Recent service history">
             {jobs.length === 0 ? (
               <p className="text-sm text-slate-500">No jobs yet.</p>
             ) : (
@@ -186,7 +189,7 @@ function Inner() {
                   ))}
               </ul>
             )}
-          </Card>
+          </Card>}
           {can(session?.role, "delete") && (
             <Card>
               <Button

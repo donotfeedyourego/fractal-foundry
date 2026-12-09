@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { LITE } from "@/lib/deploy";
 import { Badge, EmptyState, List, ListRow, PageHeader, SearchBox } from "@/components/ui";
 import { useAll, useToday } from "@/lib/hooks";
 import { docTotals, invoiceStatus, quoteStatus } from "@/lib/calc";
@@ -68,13 +69,16 @@ export default function SearchPage() {
     for (const e of expenses)
       if (match(e.description, e.supplier, e.category, e.notes))
         out.push({ key: e.id, kind: "Expense", href: `/expenses/edit/?id=${e.id}`, title: e.description, subtitle: `${fmtDate(e.date)} · ${e.supplier || e.category} · ${money(e.amount)}`, date: e.date });
-    return out.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 100);
+    return out
+      .filter((h) => !LITE || ["Customer", "Quote", "Invoice"].includes(h.kind))
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 100);
   }, [q, customers, jobs, quotes, invoices, payments, vehicles, docs, expenses, cust, today]);
 
   return (
     <div>
       <PageHeader title="Search" back />
-      <SearchBox value={q} onChange={setQ} placeholder="Customer, job no., invoice, bus reg, document…" />
+      <SearchBox value={q} onChange={setQ} placeholder={LITE ? "Client, quote no., invoice no., PO…" : "Customer, job no., invoice, bus reg, document…"} />
       {q && hits.length === 0 ? (
         <EmptyState icon="search" title="Nothing found">Try fewer or different words.</EmptyState>
       ) : (

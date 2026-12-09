@@ -4,7 +4,11 @@
 // labelled [SAMPLE] records, and keeps its data in a separate database from the real app.
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 export const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
+// NEXT_PUBLIC_EDITION=lite: the Lite edition – clients, quotations, invoices, payments and a price list only.
+// Everything else stays in the code but is hidden, so upgrading is a backup restored into the full app.
+export const LITE = process.env.NEXT_PUBLIC_EDITION === "lite";
+export const APP_NAME = LITE ? "Electrical Contractor Pro Lite" : "Electrical Contractor Pro";
 /** Prefix for this edition's browser storage, so two editions on one site never share data. */
-export const STORAGE_PREFIX = DEMO ? "ecp_demo" : "ecp";
+export const STORAGE_PREFIX = DEMO ? "ecp_demo" : LITE ? "ecp_lite" : "ecp";
 /** A path inside the app's public folder, adjusted for the sub-folder. */
 export const asset = (p: string) => BASE_PATH + p;

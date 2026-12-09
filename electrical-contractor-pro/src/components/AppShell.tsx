@@ -12,16 +12,22 @@ import { useBizData, useSettings, useToday } from "@/lib/hooks";
 import { fmtDate, fmtDateTime } from "@/lib/format";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
-import { BASE_PATH, DEMO } from "@/lib/deploy";
+import { BASE_PATH, DEMO, LITE } from "@/lib/deploy";
 import { ensureDemo, resetDemo } from "@/lib/demo";
-import { NAV_SECTIONS, QUICK_ACTIONS, isActivePath, type BadgeKey, type NavItem } from "@/lib/navigation";
-import { buildActivity, buildAlerts, isActiveJob, markAlertsSeen, seenAlerts, type Alert } from "@/lib/insights";
+import { NAV_SECTIONS, QUICK_ACTIONS, inEdition, isActivePath, type BadgeKey, type NavItem } from "@/lib/navigation";
+import { buildActivity, buildAlerts as buildAllAlerts, isActiveJob, markAlertsSeen, seenAlerts, type Alert, type BizData } from "@/lib/insights";
 import { getTheme, setTheme, type Theme } from "@/lib/theme";
 
 interface Ctx {
   session: AppSession | null;
   refresh: () => Promise<void>;
 }
+/** Lite only knows about invoices and quotations. */
+const buildAlerts = (d: BizData, today: string) => {
+  const all = buildAllAlerts(d, today);
+  return LITE ? all.filter((a) => a.id.startsWith("overdue:") || a.id.startsWith("quote:")) : all;
+};
+
 const SessionCtx = createContext<Ctx>({ session: null, refresh: async () => {} });
 export const useSession = () => useContext(SessionCtx);
 
@@ -183,7 +189,7 @@ function Workspace({ session, path, children }: { session: AppSession; path: str
       <main className="mx-auto max-w-6xl px-4 pb-36 pt-3 md:px-8 md:pb-14 md:pt-2">
         {DEMO && <DemoBanner />}
         <div key={path} className="page-enter">
-          {children}
+          {inEdition(path) ? children : <NotInLite />}
         </div>
       </main>
 
@@ -615,7 +621,7 @@ function TopBar({ session, path, onMenu, onQuick }: { session: AppSession; path:
         >
           <label className="flex items-center gap-2 rounded-full border border-slate-300 bg-slate-100 px-4 py-2.5 focus-within:border-electric-400">
             <Icon name="search" className="h-4 w-4 text-slate-500" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search clients, jobs, invoices…" aria-label="Global search" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-500" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={LITE ? "Search clients, quotes, invoices…" : "Search clients, jobs, invoices…"} aria-label="Global search" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-500" />
           </label>
         </form>
         <Link href="/search/" aria-label="Search" className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 lg:hidden">
@@ -679,7 +685,7 @@ function Notifications() {
           {alerts.length === 0 ? (
             <div className="px-4 pb-6 pt-4 text-center text-sm text-slate-500">
               <Icon name="check" className="mx-auto mb-2 h-6 w-6 text-emerald-400" />
-              You&apos;re all caught up. Overdue invoices, quotations about to expire, jobs booked for today or tomorrow and expiring documents show here.
+              You&apos;re all caught up. {LITE ? "Overdue invoices and quotations about to expire show here." : "Overdue invoices, quotations about to expire, jobs booked for today or tomorrow and expiring documents show here."}
             </div>
           ) : (
             <ul className="space-y-1">
@@ -709,11 +715,18 @@ function Notifications() {
 
 // ------------------------------------------------------------------ phone bottom navigation
 function BottomNav({ path, session, onMenu, onQuick }: { path: string; session: AppSession; onMenu: () => void; onQuick: () => void }) {
-  const items: { href: string; label: string; icon: IconName; need?: "customers" }[] = [
-    { href: "/", label: "Home", icon: "grid" },
-    { href: "/jobs/", label: "Jobs", icon: "jobs" },
-    { href: "/customers/", label: "Clients", icon: "users", need: "customers" },
-  ];
+  const items: { href: string; label: string; icon: IconName; need?: "customers" | "finance" }[] = LITE
+    ? [
+        { href: "/", label: "Home", icon: "grid" },
+        { href: "/customers/", label: "Clients", icon: "users", need: "customers" },
+        { href: "/quotes/", label: "Quotes", icon: "quote", need: "finance" },
+        { href: "/invoices/", label: "Invoices", icon: "receipt", need: "finance" },
+      ]
+    : [
+        { href: "/", label: "Home", icon: "grid" },
+        { href: "/jobs/", label: "Jobs", icon: "jobs" },
+        { href: "/customers/", label: "Clients", icon: "users", need: "customers" },
+      ];
   const shown = items.filter((i) => !i.need || can(session.role, i.need));
   const tab = (i: (typeof items)[number]) => {
     const active = i.href === "/" ? path === "/" : path.startsWith(i.href);
@@ -743,12 +756,12 @@ function BottomNav({ path, session, onMenu, onQuick }: { path: string; session: 
           <Icon name="plus" className="h-6 w-6" strokeWidth={2.4} />
         </button>
         {shown.slice(2).map(tab)}
-        <button type="button" onClick={onMenu} className="press flex flex-1 flex-col items-center gap-0.5 py-1.5 text-[11px] font-semibold text-slate-500" aria-label="Menu">
+        {!LITE && <button type="button" onClick={onMenu} className="press flex flex-1 flex-col items-center gap-0.5 py-1.5 text-[11px] font-semibold text-slate-500" aria-label="Menu">
           <span className="flex h-9 w-12 items-center justify-center rounded-full">
             <Icon name="more" className="h-[21px] w-[21px]" />
           </span>
           Menu
-        </button>
+        </button>}
       </div>
     </nav>
   );
@@ -782,6 +795,30 @@ function QuickAdd({ open, onClose, session }: { open: boolean; onClose: () => vo
             </Link>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Shown in Lite for a page that belongs to the full app. */
+function NotInLite() {
+  return (
+    <div className="card mx-auto mt-6 max-w-lg p-7 text-center">
+      <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-electric-50 text-electric-600">
+        <Icon name="lock" className="h-6 w-6" />
+      </span>
+      <h1 className="text-xl font-semibold text-ink">Not part of Lite</h1>
+      <p className="mt-2 text-sm text-slate-600">
+        Lite covers clients, quotations, invoices and payments. Jobs, scheduling, expenses, staff and reports come with the full Electrical Contractor Pro app. See Settings to
+        upgrade – your clients, quotes and invoices come with you.
+      </p>
+      <div className="mt-5 flex justify-center gap-2">
+        <Link href="/" className="press rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold text-ink">
+          Back home
+        </Link>
+        <Link href="/settings/#plan" className="press rounded-2xl px-4 py-3 text-sm font-semibold text-white" style={{ background: "linear-gradient(180deg,#ec9a55,#d26b2c)" }}>
+          About upgrading
+        </Link>
       </div>
     </div>
   );
