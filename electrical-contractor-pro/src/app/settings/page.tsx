@@ -28,7 +28,7 @@ export default function SettingsPage() {
       <SettingsForm key={tab} sections={current.sections} />
       {tab === "security" && <PasswordCard />}
       {tab === "security" && (
-        <Link href="/data/" className="card mt-4 flex items-center gap-3 p-4 font-medium text-navy-900">
+        <Link href="/data/" className="card mt-4 flex items-center gap-3 p-4 font-medium text-ink">
           <Icon name="shield" className="text-electric-600" /> Backups, data export and sync
           <Icon name="chevron" className="ml-auto h-4 w-4 text-slate-400" />
         </Link>

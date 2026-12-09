@@ -1,0 +1,83 @@
+import type { IconName } from "@/components/Icon";
+import type { Action } from "./auth";
+
+export type BadgeKey = "activity" | "today" | "overdue" | "quotesExpiring" | "docsExpiring";
+
+export interface NavItem {
+  href: string;
+  label: string;
+  icon: IconName;
+  need?: Action;
+  badge?: BadgeKey;
+  dot?: BadgeKey;
+  /** Extra path prefixes that count as "inside" this item. */
+  also?: string[];
+  expandable?: "projects";
+}
+export interface NavSection {
+  title: string;
+  items: NavItem[];
+}
+
+export const NAV_SECTIONS: NavSection[] = [
+  {
+    title: "Main",
+    items: [
+      { href: "/", label: "Dashboard", icon: "grid" },
+      { href: "/activity/", label: "Activity", icon: "activity", badge: "activity" },
+      { href: "/jobs/", label: "Jobs & Work Orders", icon: "jobs", badge: "today" },
+      { href: "/schedule/", label: "Schedule", icon: "calendar", dot: "today" },
+      { href: "/customers/", label: "Clients", icon: "users", need: "customers", also: ["/vehicles/"] },
+      { href: "/sites/", label: "Sites & Locations", icon: "map", need: "customers" },
+    ],
+  },
+  {
+    title: "Business",
+    items: [
+      { href: "/quotes/", label: "Quotations", icon: "quote", need: "finance", badge: "quotesExpiring" },
+      { href: "/invoices/", label: "Invoices", icon: "receipt", need: "finance", badge: "overdue" },
+      { href: "/payments/", label: "Payments", icon: "card", need: "finance" },
+      { href: "/expenses/", label: "Expenses", icon: "wallet", need: "finance" },
+      { href: "/suppliers/", label: "Suppliers", icon: "truck", need: "finance" },
+    ],
+  },
+  {
+    title: "Workspace",
+    items: [
+      { href: "/projects/", label: "Projects", icon: "layers", expandable: "projects" },
+      { href: "/team/", label: "Teams & Staff", icon: "team" },
+      { href: "/materials/", label: "Equipment & Materials", icon: "box", also: ["/services/"] },
+      { href: "/documents/", label: "Documents", icon: "file", badge: "docsExpiring" },
+      { href: "/messages/", label: "Messages", icon: "message", need: "customers" },
+    ],
+  },
+  {
+    title: "Analytics",
+    items: [
+      { href: "/reports/", label: "Reports", icon: "chart", need: "finance" },
+      { href: "/finance/", label: "Financial Overview", icon: "pie", need: "finance" },
+      { href: "/performance/", label: "Business Performance", icon: "trend", need: "finance" },
+    ],
+  },
+  {
+    title: "System",
+    items: [
+      { href: "/settings/", label: "Settings", icon: "settings", need: "settings", also: ["/data/"] },
+      { href: "/help/", label: "Help & Support", icon: "help" },
+    ],
+  },
+];
+
+export const QUICK_ACTIONS: { href: string; label: string; icon: IconName; need?: Action }[] = [
+  { href: "/quotes/edit/", label: "Create quotation", icon: "quote", need: "finance" },
+  { href: "/invoices/edit/", label: "Generate invoice", icon: "receipt", need: "finance" },
+  { href: "/customers/new/", label: "Add new client", icon: "users", need: "customers" },
+  { href: "/jobs/new/", label: "Create work order", icon: "jobs" },
+  { href: "/jobs/new/?status=Scheduled", label: "Schedule appointment", icon: "calendar" },
+  { href: "/expenses/edit/", label: "Record expense", icon: "wallet", need: "finance" },
+];
+
+export function isActivePath(path: string, item: NavItem): boolean {
+  if (item.href === "/") return path === "/";
+  return [item.href, ...(item.also || [])].some((p) => path.startsWith(p));
+}

@@ -277,6 +277,32 @@ export interface DocumentRecord extends BaseRecord {
   notes?: string;
 }
 
+export interface Supplier extends BaseRecord {
+  name: string;
+  category?: string;
+  contact_person?: string;
+  phone?: string;
+  email?: string;
+  account_number?: string;
+  address?: string;
+  notes?: string;
+}
+
+export const MESSAGE_CHANNELS = ["WhatsApp", "Email", "SMS", "Phone call", "In person"] as const;
+export type MessageChannel = (typeof MESSAGE_CHANNELS)[number];
+
+/** A record of a message sent to (or received from) a client. Sending opens the phone's own WhatsApp / email / SMS app. */
+export interface MessageLog extends BaseRecord {
+  customer_id: string;
+  channel: MessageChannel;
+  direction: "out" | "in";
+  subject?: string;
+  body: string;
+  related_type?: "job" | "quote" | "invoice" | null;
+  related_id?: string | null;
+  sent_at: string;
+}
+
 export interface SavedService extends BaseRecord {
   name: string;
   type: LineType;

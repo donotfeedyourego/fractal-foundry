@@ -291,11 +291,11 @@ export default function ReportsPage() {
           >
             PDF summary
           </Button>
-          <details className="relative">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-navy-900">
+          <details>
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-slate-300 bg-glass px-4 font-semibold text-ink">
               CSV files ▾
             </summary>
-            <div className="absolute z-10 mt-1 w-full rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
+            <div className="mt-1 rounded-xl border border-slate-200 bg-glass-strong p-1">
               {sheets().map((sh) => (
                 <button
                   key={sh.name}

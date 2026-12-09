@@ -53,7 +53,7 @@ function Inner() {
         </button>
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium text-slate-500">{title}</div>
-          <h1 className="text-2xl font-bold text-navy-900">{inv.invoice_number}</h1>
+          <h1 className="text-2xl font-bold text-ink">{inv.invoice_number}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2">
             <Badge>{status}</Badge>
             {status === "Overdue" && <span className="text-xs font-semibold text-red-600">{late} days overdue</span>}
@@ -61,7 +61,7 @@ function Inner() {
           </div>
         </div>
         {!inv.cancelled && (
-          <Link href={`/invoices/edit/?id=${inv.id}`} aria-label="Edit invoice" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white">
+          <Link href={`/invoices/edit/?id=${inv.id}`} aria-label="Edit invoice" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-glass">
             <Icon name="edit" />
           </Link>
         )}
@@ -124,14 +124,14 @@ function Inner() {
           target="_blank"
           rel="noreferrer"
           onClick={() => void markSent()}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-emerald-700"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-glass px-4 font-semibold text-emerald-700"
         >
           <Icon name="chat" /> WhatsApp
         </a>
         <a
           href={emailLink(c?.email, `${title} ${inv.invoice_number} from ${s.business_name}`, sendMsg)}
           onClick={() => void markSent()}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-navy-900"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-glass px-4 font-semibold text-ink"
         >
           <Icon name="mail" /> Email
         </a>
@@ -155,7 +155,7 @@ function Inner() {
             <a
               href={emailLink(c?.email, `Reminder: invoice ${inv.invoice_number}`, reminderMsg)}
               onClick={() => void markReminded()}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-glass px-4 font-semibold"
             >
               <Icon name="mail" /> Email reminder
             </a>

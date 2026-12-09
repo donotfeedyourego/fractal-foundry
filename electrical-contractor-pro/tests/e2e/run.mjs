@@ -207,6 +207,8 @@ try {
     await page.getByRole("button", { name: "Open after.png" }).waitFor();
     await page.getByRole("button", { name: "Capture signature" }).click();
     await field("Signed by (full name)").fill("N. Dlamini");
+    await page.waitForTimeout(600); // let the sheet's open animation finish before measuring the pad
+    await page.getByTestId("signature-canvas").scrollIntoViewIfNeeded();
     const c = await page.getByTestId("signature-canvas").boundingBox();
     await page.mouse.move(c.x + 30, c.y + 100);
     await page.mouse.down();
@@ -326,6 +328,7 @@ try {
     await page.getByRole("button", { name: "Accepted" }).click();
     await page.getByRole("button", { name: "Customer signs" }).click();
     await field("Signed by (full name)").fill("J. van der Merwe");
+    await page.waitForTimeout(600); // let the sheet's open animation finish before measuring the pad
     const c = await page.getByTestId("signature-canvas").boundingBox();
     await page.mouse.move(c.x + 40, c.y + 80);
     await page.mouse.down();

@@ -13,14 +13,15 @@ export { cx };
 // ------------------------------------------------------------------ buttons
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "success";
 const variants: Record<Variant, string> = {
-  primary: "bg-electric-500 text-white hover:bg-electric-600 active:bg-electric-700 shadow-sm",
-  secondary: "bg-white text-navy-900 border border-slate-300 hover:bg-slate-50 active:bg-slate-100",
-  ghost: "text-navy-800 hover:bg-slate-100",
-  danger: "bg-white text-red-700 border border-red-200 hover:bg-red-50",
-  success: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm",
+  primary:
+    "text-white bg-[linear-gradient(180deg,#ec9a55,#d26b2c)] shadow-[0_8px_20px_-8px_rgba(223,122,55,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110",
+  secondary: "bg-slate-100 text-ink border border-slate-300 hover:bg-slate-200 backdrop-blur",
+  ghost: "text-ink hover:bg-slate-100",
+  danger: "bg-red-50 text-red-700 border border-red-200 hover:bg-red-200/40",
+  success: "text-white bg-[linear-gradient(180deg,#3aa577,#2a8560)] shadow-[0_8px_20px_-8px_rgba(47,148,104,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] hover:brightness-110",
 };
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl px-4 min-h-12 text-[15px] font-semibold transition disabled:opacity-50 disabled:pointer-events-none select-none";
+  "press inline-flex items-center justify-center gap-2 rounded-2xl px-5 min-h-12 text-[15px] font-semibold transition duration-200 disabled:opacity-50 disabled:pointer-events-none select-none";
 
 export function Button({
   variant = "primary",
@@ -63,19 +64,19 @@ export function LinkButton({
 export function PageHeader({ title, subtitle, back, actions }: { title: string; subtitle?: ReactNode; back?: string | true; actions?: ReactNode }) {
   const router = useRouter();
   return (
-    <div className="mb-4 flex items-start gap-2">
+    <div className="page-enter mb-5 flex items-start gap-2">
       {back && (
         <button
           type="button"
           aria-label="Back"
           onClick={() => (back === true ? router.back() : router.push(back))}
-          className="-ml-2 mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-navy-800 hover:bg-slate-200"
+          className="press -ml-1 mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-ink backdrop-blur hover:bg-slate-200"
         >
           <Icon name="back" className="h-6 w-6" />
         </button>
       )}
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-2xl font-bold tracking-tight text-navy-900">{title}</h1>
+        <h1 className="truncate text-[26px] font-semibold tracking-tight text-ink">{title}</h1>
         {subtitle && <div className="mt-0.5 text-sm text-slate-500">{subtitle}</div>}
       </div>
       {actions && <div className="flex shrink-0 gap-2">{actions}</div>}
@@ -85,10 +86,10 @@ export function PageHeader({ title, subtitle, back, actions }: { title: string; 
 
 export function Card({ children, className, title, action }: { children: ReactNode; className?: string; title?: ReactNode; action?: ReactNode }) {
   return (
-    <section className={cx("card p-4", className)}>
+    <section className={cx("card p-5", className)}>
       {(title || action) && (
         <div className="mb-3 flex items-center justify-between gap-2">
-          {title && <h2 className="text-[15px] font-semibold text-navy-900">{title}</h2>}
+          {title && <h2 className="text-[15px] font-semibold tracking-tight text-ink">{title}</h2>}
           {action}
         </div>
       )}
@@ -100,10 +101,10 @@ export function Card({ children, className, title, action }: { children: ReactNo
 export function EmptyState({ icon = "file", title, children, action }: { icon?: IconName; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="card flex flex-col items-center px-6 py-10 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-electric-50 text-electric-600">
+      <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-electric-100 bg-electric-50 text-electric-600">
         <Icon name={icon} className="h-6 w-6" />
       </div>
-      <p className="font-semibold text-navy-900">{title}</p>
+      <p className="font-semibold text-ink">{title}</p>
       {children && <p className="mt-1 max-w-sm text-sm text-slate-500">{children}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -112,10 +113,10 @@ export function EmptyState({ icon = "file", title, children, action }: { icon?: 
 
 export function ListRow({ href, title, subtitle, right, badge, onClick }: { href?: string; title: ReactNode; subtitle?: ReactNode; right?: ReactNode; badge?: ReactNode; onClick?: () => void }) {
   const inner = (
-    <div className="flex items-center gap-3 px-4 py-3.5">
+    <div className="flex items-center gap-3 px-5 py-4">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <div className="truncate font-semibold text-navy-900">{title}</div>
+          <div className="truncate font-semibold text-ink">{title}</div>
           {badge}
         </div>
         {subtitle && <div className="mt-0.5 truncate text-sm text-slate-500">{subtitle}</div>}
@@ -126,7 +127,7 @@ export function ListRow({ href, title, subtitle, right, badge, onClick }: { href
   );
   if (href)
     return (
-      <Link href={href} className="block transition hover:bg-slate-50 active:bg-slate-100">
+      <Link href={href} className="block transition duration-200 hover:bg-slate-100 active:bg-slate-200">
         {inner}
       </Link>
     );
@@ -148,7 +149,7 @@ export function KV({ label, children }: { label: string; children: ReactNode }) 
   return (
     <div className="flex justify-between gap-4 py-2 text-[15px]">
       <dt className="shrink-0 text-slate-500">{label}</dt>
-      <dd className="min-w-0 whitespace-pre-line break-words text-right font-medium text-navy-900">{children}</dd>
+      <dd className="min-w-0 whitespace-pre-line break-words text-right font-medium text-ink">{children}</dd>
     </div>
   );
 }
@@ -237,13 +238,13 @@ export function Toggle({ checked, onChange, label, hint }: { checked: boolean; o
   return (
     <label className="flex cursor-pointer items-center justify-between gap-4 py-1">
       <span>
-        <span className="block text-[15px] font-medium text-navy-900">{label}</span>
+        <span className="block text-[15px] font-medium text-ink">{label}</span>
         {hint && <span className="block text-xs text-slate-500">{hint}</span>}
       </span>
       <span className="relative inline-flex shrink-0">
         <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-label={label} />
-        <span className="h-7 w-12 rounded-full bg-slate-300 transition peer-checked:bg-electric-500" />
-        <span className="absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow transition peer-checked:translate-x-5" />
+        <span className="h-7 w-12 rounded-full border border-slate-300 bg-slate-200 transition peer-checked:border-electric-500 peer-checked:bg-electric-500" />
+        <span className="absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow transition duration-300 peer-checked:translate-x-5" />
       </span>
     </label>
   );
@@ -259,11 +260,11 @@ export function Chips<T extends string>({ value, onChange, options }: { value: T
           onClick={() => onChange(o.value)}
           className={cx(
             "shrink-0 rounded-full border px-3.5 py-2 text-sm font-medium transition",
-            value === o.value ? "border-navy-900 bg-navy-900 text-white" : "border-slate-300 bg-white text-slate-700",
+            value === o.value ? "border-electric-400 bg-electric-100 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]" : "border-slate-300 bg-slate-100 text-slate-600 hover:bg-slate-200",
           )}
         >
           {o.label}
-          {o.count !== undefined && <span className={cx("ml-1.5", value === o.value ? "text-electric-100" : "text-slate-400")}>{o.count}</span>}
+          {o.count !== undefined && <span className={cx("ml-1.5", value === o.value ? "text-electric-700" : "text-slate-400")}>{o.count}</span>}
         </button>
       ))}
     </div>
@@ -274,7 +275,7 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
   return (
     <div className="relative mb-3">
       <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-      <input type="search" className="input pl-11" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
+      <input type="search" className="input rounded-full pl-11" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
     </div>
   );
 }
@@ -343,10 +344,10 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-navy-950/50 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-      <div className="flex max-h-[92vh] w-full max-w-lg flex-col rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-sm sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
+      <div className="glass-strong animate-sheet flex max-h-[92vh] w-full max-w-lg flex-col rounded-t-[2rem] sm:rounded-[2rem]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <h2 className="text-lg font-bold text-navy-900">{title}</h2>
+          <h2 className="text-lg font-semibold tracking-tight text-ink">{title}</h2>
           <button type="button" aria-label="Close" onClick={onClose} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-slate-100">
             <Icon name="x" />
           </button>
@@ -381,11 +382,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={t.id}
             role="status"
             className={cx(
-              "pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium shadow-lg",
-              t.kind === "ok" ? "bg-navy-900 text-white" : "bg-red-600 text-white",
+              "glass-strong animate-slide-in pointer-events-auto flex max-w-md items-center gap-2 rounded-full px-4 py-3 text-sm font-medium",
+              t.kind === "ok" ? "text-ink" : "border-red-200 text-red-700",
             )}
           >
-            <Icon name={t.kind === "ok" ? "check" : "alert"} className="h-4 w-4" />
+            <Icon name={t.kind === "ok" ? "check" : "alert"} className={cx("h-4 w-4", t.kind === "ok" ? "text-emerald-400" : "text-red-400")} />
             {t.text}
           </div>
         ))}
@@ -398,8 +399,29 @@ export const useToast = () => useContext(ToastCtx);
 /** Sticky save bar for long forms on phones. */
 export function FormActions({ children }: { children: ReactNode }) {
   return (
-    <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-6 flex gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur md:bottom-0">
+    <div className="glass-strong sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 mt-6 flex gap-2 rounded-3xl p-2.5 md:bottom-4">
       {children}
+    </div>
+  );
+}
+
+export function Skeleton({ className }: { className?: string }) {
+  return <div className={cx("skeleton", className)} aria-hidden="true" />;
+}
+
+/** Shown while records load from the device database. */
+export function LoadingList({ rows = 4 }: { rows?: number }) {
+  return (
+    <div className="card space-y-4 p-5" aria-busy="true" aria-label="Loading">
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className="flex items-center gap-3">
+          <Skeleton className="h-10 w-10 rounded-2xl" />
+          <div className="flex-1 space-y-2">
+            <Skeleton className="h-3.5 w-1/2" />
+            <Skeleton className="h-3 w-1/3" />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

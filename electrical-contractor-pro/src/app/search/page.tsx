@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Badge, EmptyState, List, ListRow, PageHeader, SearchBox } from "@/components/ui";
 import { useAll, useToday } from "@/lib/hooks";
 import { docTotals, invoiceStatus, quoteStatus } from "@/lib/calc";
@@ -27,6 +27,10 @@ export default function SearchPage() {
   const docs = useAll<DocumentRecord>("documents") || [];
   const expenses = useAll<Expense>("expenses") || [];
   const [q, setQ] = useState("");
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) setQ(initial);
+  }, []);
   const cust = useMemo(() => new Map(customers.map((c) => [c.id, c])), [customers]);
 
   const hits = useMemo(() => {

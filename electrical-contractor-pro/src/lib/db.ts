@@ -13,6 +13,8 @@ import type {
   Payment,
   Quote,
   SavedService,
+  Supplier,
+  MessageLog,
   Settings,
   Vehicle,
 } from "./types";
@@ -33,6 +35,8 @@ export class ContractorDB extends Dexie {
   attachments!: Table<Attachment, string>;
   documents!: Table<DocumentRecord, string>;
   services!: Table<SavedService, string>;
+  suppliers!: Table<Supplier, string>;
+  messages!: Table<MessageLog, string>;
   settings!: Table<Settings, string>;
   meta!: Table<MetaRow, string>;
 
@@ -52,6 +56,10 @@ export class ContractorDB extends Dexie {
       settings: "id",
       meta: "key",
     });
+    this.version(2).stores({
+      suppliers: "id, name, _sync",
+      messages: "id, customer_id, sent_at, _sync",
+    });
   }
 }
 
@@ -61,6 +69,7 @@ export const db = new ContractorDB();
 export const SYNC_TABLES = [
   // Order matters: parents are pushed before the rows that reference them.
   "customers",
+  "suppliers",
   "vehicles",
   "quotes",
   "jobs",
@@ -69,6 +78,7 @@ export const SYNC_TABLES = [
   "expenses",
   "documents",
   "services",
+  "messages",
   "attachments",
 ] as const;
 export type SyncTable = (typeof SYNC_TABLES)[number];

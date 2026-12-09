@@ -30,7 +30,7 @@ export default function FinancePage() {
   ];
   return (
     <div>
-      <PageHeader title="Finance" />
+      <PageHeader title="Financial Overview" subtitle="Money in, money out, and what is owed" />
       <div className="mb-4 grid grid-cols-3 gap-2">
         <Card className="!p-3">
           <div className="text-[11px] text-slate-500">Invoiced {fmtMonth(m.month)}</div>
@@ -52,7 +52,7 @@ export default function FinancePage() {
               <Icon name={t.icon} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold text-navy-900">{t.label}</span>
+              <span className="block font-semibold text-ink">{t.label}</span>
               <span className="block truncate text-sm text-slate-500">{t.sub}</span>
             </span>
             <Icon name="chevron" className="h-4 w-4 text-slate-400" />

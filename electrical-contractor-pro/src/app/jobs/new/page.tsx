@@ -14,6 +14,7 @@ function Inner() {
   const vehicleId = useParam("vehicleId");
   const type = useParam("type");
   const status = useParam("status");
+  const date = useParam("date");
   const draft = useLiveQuery(async () => {
     const s = await loadSettings();
     const c = customerId ? await db.customers.get(customerId) : undefined;
@@ -21,13 +22,17 @@ function Inner() {
     if (vehicleId) d.vehicle_id = vehicleId;
     if (type && (JOB_TYPES as readonly string[]).includes(type)) d.job_type = type as JobType;
     if (status && (JOB_STATUSES as readonly string[]).includes(status)) d.status = status as JobStatus;
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      d.scheduled_date = date;
+      if (!status) d.status = "Scheduled";
+    }
     if (d.job_type === "Maintenance" && !d.title) d.title = "Scheduled maintenance";
     return d;
-  }, [customerId, vehicleId, type, status]);
+  }, [customerId, vehicleId, type, status, date]);
   if (!draft) return null;
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader title={draft.job_type === "Maintenance" ? "Schedule maintenance" : "New job"} back />
+      <PageHeader title={draft.job_type === "Maintenance" ? "Schedule maintenance" : draft.status === "Scheduled" ? "Schedule appointment" : "New job"} back />
       <JobForm initial={draft} />
     </div>
   );

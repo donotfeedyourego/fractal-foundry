@@ -9,7 +9,7 @@ import { db } from "@/lib/db";
 import { useAll, useParam, useSettings } from "@/lib/hooks";
 import { saveRecord, softDelete } from "@/lib/repo";
 import { money, todayISO, uuid } from "@/lib/format";
-import { EXPENSE_CATEGORIES, PAYMENT_METHODS, type Customer, type Expense, type Job } from "@/lib/types";
+import { EXPENSE_CATEGORIES, PAYMENT_METHODS, type Customer, type Expense, type Job, type Supplier } from "@/lib/types";
 
 type Draft = Omit<Expense, "created_at" | "updated_at"> & Partial<Expense>;
 
@@ -19,6 +19,9 @@ function Editor({ initial, isNew }: { initial: Draft; isNew: boolean }) {
   const s = useSettings();
   const jobs = (useAll<Job>("jobs") || []).sort((a, b) => b.date_received.localeCompare(a.date_received));
   const customers = useAll<Customer>("customers") || [];
+  const suppliers = useAll<Supplier>("suppliers") || [];
+  const pastExpenses = useAll<Expense>("expenses") || [];
+  const supplierNames = [...new Set([...suppliers.map((x) => x.name), ...pastExpenses.map((x) => x.supplier || "")].filter(Boolean))].sort();
   const [e, setE] = useState<Draft>(initial);
   const [inclVat, setInclVat] = useState(initial.vat_amount > 0);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +66,11 @@ function Editor({ initial, isNew }: { initial: Draft; isNew: boolean }) {
           </Field>
           <Field label="Supplier" htmlFor="supplier">
             <TextInput id="supplier" value={e.supplier || ""} onChange={(ev) => set("supplier", ev.target.value)} placeholder="e.g. ACDC Dynamics, Engen" list="suppliers" />
+            <datalist id="suppliers">
+              {supplierNames.map((n) => (
+                <option key={n} value={n} />
+              ))}
+            </datalist>
           </Field>
           <Field label="Payment method" htmlFor="method">
             <Select id="method" value={e.payment_method} onChange={(ev) => set("payment_method", ev.target.value)} options={PAYMENT_METHODS} />
@@ -137,6 +145,7 @@ function Editor({ initial, isNew }: { initial: Draft; isNew: boolean }) {
 function Inner() {
   const id = useParam("id");
   const jobId = useParam("jobId");
+  const supplierParam = useParam("supplier");
   const draft = useLiveQuery(async () => {
     if (id) return (await db.expenses.get(id)) || null;
     return {
@@ -148,7 +157,7 @@ function Inner() {
       vat_amount: 0,
       payment_method: "Card",
       job_id: jobId || null,
-      supplier: "",
+      supplier: supplierParam || "",
       notes: "",
     } as Draft;
     // eslint-disable-next-line react-hooks/exhaustive-deps

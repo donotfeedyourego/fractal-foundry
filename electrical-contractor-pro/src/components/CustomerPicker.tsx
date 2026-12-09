@@ -87,7 +87,7 @@ export function CustomerPicker({ value, onChange, error }: { value: string; onCh
                   }}
                 >
                   <span className="min-w-0">
-                    <span className="block truncate font-medium text-navy-900">{c.name}</span>
+                    <span className="block truncate font-medium text-ink">{c.name}</span>
                     <span className="block truncate text-xs text-slate-500">
                       {c.ref_no} · {CUSTOMER_CATEGORIES.find((x) => x.value === c.category)?.label} {c.phone ? `· ${c.phone}` : ""}
                     </span>

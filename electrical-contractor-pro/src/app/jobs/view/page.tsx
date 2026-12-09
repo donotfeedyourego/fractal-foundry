@@ -111,14 +111,14 @@ function Inner() {
         </button>
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium text-slate-500">{job.job_number}</div>
-          <h1 className="text-2xl font-bold tracking-tight text-navy-900">{job.title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-ink">{job.title}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2">
             <Badge>{job.status}</Badge>
             <Badge color="gray">{job.job_type}</Badge>
             <SyncBadge state={job._sync} />
           </div>
         </div>
-        <Link href={`/jobs/edit/?id=${job.id}`} aria-label="Edit job" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white">
+        <Link href={`/jobs/edit/?id=${job.id}`} aria-label="Edit job" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-glass">
           <Icon name="edit" />
         </Link>
       </div>
@@ -249,7 +249,7 @@ function Inner() {
         <Card title="Customer sign-off">
           {job.signed_at ? (
             <div>
-              {sigUrl && <img src={sigUrl} alt="Customer signature" className="h-24 rounded-xl border border-slate-200 bg-white p-2" />}
+              {sigUrl && <img src={sigUrl} alt="Customer signature" className="h-24 rounded-xl border border-slate-200 bg-[#fbf8f4] p-2" />}
               <p className="mt-2 text-sm">
                 Signed by <b>{job.signed_by}</b> on {fmtDateTime(job.signed_at)}
               </p>
@@ -371,7 +371,7 @@ function Mini({ label, value, tone, testid }: { label: string; value: string; to
   return (
     <div className="rounded-xl bg-slate-50 p-3">
       <div className="text-[11px] font-medium capitalize text-slate-500">{label}</div>
-      <div data-testid={testid} className={`tabular mt-0.5 font-bold ${tone === "red" ? "text-red-600" : tone === "green" ? "text-emerald-700" : "text-navy-900"}`}>
+      <div data-testid={testid} className={`tabular mt-0.5 font-bold ${tone === "red" ? "text-red-600" : tone === "green" ? "text-emerald-700" : "text-ink"}`}>
         {value}
       </div>
     </div>

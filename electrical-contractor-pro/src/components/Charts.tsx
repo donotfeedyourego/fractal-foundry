@@ -22,26 +22,26 @@ export function IncomeExpenseChart({ data }: { data: { month: string; income: nu
           <span className="h-2.5 w-2.5 rounded-sm bg-slate-400" /> Expenses
         </span>
         {sel && (
-          <span className="w-full font-medium text-navy-900 sm:ml-auto sm:w-auto">
+          <span className="w-full font-medium text-ink sm:ml-auto sm:w-auto">
             {fmtMonth(sel.month)}: {money(sel.income)} in · {money(sel.expenses)} out · <b className={sel.income - sel.expenses < 0 ? "text-red-600" : "text-emerald-700"}>{money(sel.income - sel.expenses)}</b>
           </span>
         )}
       </div>
       <svg viewBox={`0 0 ${W} ${H + 18}`} className="w-full" role="img" aria-label="Income and expenses by month">
         {[0.25, 0.5, 0.75, 1].map((f) => (
-          <line key={f} x1={pad} x2={W} y1={H - f * (H - 8)} y2={H - f * (H - 8)} stroke="#e2e8f0" strokeWidth="0.6" />
+          <line key={f} x1={pad} x2={W} y1={H - f * (H - 8)} y2={H - f * (H - 8)} stroke="var(--color-slate-200)" strokeWidth="0.6" />
         ))}
-        <line x1={pad} x2={W} y1={H} y2={H} stroke="#94a3b8" strokeWidth="0.8" />
+        <line x1={pad} x2={W} y1={H} y2={H} stroke="var(--color-slate-300)" strokeWidth="0.8" />
         {data.map((d, i) => {
           const x = pad + i * group + group / 2;
           const hi = (d.income / max) * (H - 8);
           const he = (d.expenses / max) * (H - 8);
           return (
             <g key={d.month} onClick={() => setActive(i)} className="cursor-pointer">
-              <rect x={pad + i * group} y={0} width={group} height={H + 18} fill={active === i ? "#ecf5ff" : "transparent"} />
-              <rect x={x - bw - 1} y={H - hi} width={bw} height={hi} rx="2" fill="#1f7cf0" />
-              <rect x={x + 1} y={H - he} width={bw} height={he} rx="2" fill="#94a3b8" />
-              <text x={x} y={H + 12} textAnchor="middle" fontSize="9" fill="#64748b">
+              <rect x={pad + i * group} y={0} width={group} height={H + 18} fill={active === i ? "var(--color-slate-100)" : "transparent"} />
+              <rect x={x - bw - 1} y={H - hi} width={bw} height={hi} rx="2" fill="var(--color-electric-500)" />
+              <rect x={x + 1} y={H - he} width={bw} height={he} rx="2" fill="var(--color-slate-400)" />
+              <text x={x} y={H + 12} textAnchor="middle" fontSize="9" fill="var(--color-slate-500)">
                 {fmtMonth(d.month).slice(0, 3)}
               </text>
             </g>
@@ -60,7 +60,7 @@ export function BarList({ items }: { items: { label: string; value: number }[] }
         <div key={i.label}>
           <div className="mb-1 flex justify-between text-sm">
             <span className="truncate text-slate-700">{i.label}</span>
-            <span className="tabular font-semibold text-navy-900">{money(i.value)}</span>
+            <span className="tabular font-semibold text-ink">{money(i.value)}</span>
           </div>
           <div className="h-2 rounded-full bg-slate-100">
             <div className="h-2 rounded-full bg-electric-500" style={{ width: `${(i.value / max) * 100}%` }} />

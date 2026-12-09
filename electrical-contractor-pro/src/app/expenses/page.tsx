@@ -48,7 +48,7 @@ export default function ExpensesPage() {
       <div className="mb-4 grid gap-3 sm:grid-cols-2">
         <Card>
           <div className="text-xs text-slate-500">{label}</div>
-          <div className="tabular text-2xl font-bold text-navy-900" data-testid="expenses-total">
+          <div className="tabular text-2xl font-bold text-ink" data-testid="expenses-total">
             {money(total)}
           </div>
           <div className="text-xs text-slate-500">

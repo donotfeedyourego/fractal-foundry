@@ -112,7 +112,7 @@ export function SignatureModal({
       <canvas
         ref={canvas}
         data-testid="signature-canvas"
-        className="mt-1 h-48 w-full touch-none rounded-2xl border-2 border-dashed border-slate-300 bg-white"
+        className="mt-1 h-48 w-full touch-none rounded-2xl border-2 border-dashed border-slate-300 bg-[#fbf8f4]"
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}

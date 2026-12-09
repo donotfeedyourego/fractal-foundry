@@ -76,13 +76,13 @@ function Inner() {
           </span>
         }
         actions={
-          <Link href={`/customers/edit/?id=${c.id}`} aria-label="Edit customer" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white">
+          <Link href={`/customers/edit/?id=${c.id}`} aria-label="Edit customer" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-glass">
             <Icon name="edit" />
           </Link>
         }
       />
-      <div className="mb-4 grid grid-cols-3 gap-2">
-        <a href={c.phone ? `tel:${c.phone}` : undefined} className={`card flex flex-col items-center gap-1 py-3 text-xs font-semibold ${c.phone ? "text-navy-900" : "pointer-events-none text-slate-300"}`}>
+      <div className="mb-4 grid grid-cols-4 gap-2">
+        <a href={c.phone ? `tel:${c.phone}` : undefined} className={`card flex flex-col items-center gap-1 py-3 text-xs font-semibold ${c.phone ? "text-ink" : "pointer-events-none text-slate-300"}`}>
           <Icon name="phone" /> Call
         </a>
         <a
@@ -93,9 +93,12 @@ function Inner() {
         >
           <Icon name="chat" /> WhatsApp
         </a>
-        <a href={c.email ? emailLink(c.email, "", "") : undefined} className={`card flex flex-col items-center gap-1 py-3 text-xs font-semibold ${c.email ? "text-navy-900" : "pointer-events-none text-slate-300"}`}>
+        <a href={c.email ? emailLink(c.email, "", "") : undefined} className={`card flex flex-col items-center gap-1 py-3 text-xs font-semibold ${c.email ? "text-ink" : "pointer-events-none text-slate-300"}`}>
           <Icon name="mail" /> Email
         </a>
+        <Link href={`/messages/?customer=${c.id}`} className="card flex flex-col items-center gap-1 py-3 text-xs font-semibold text-electric-600">
+          <Icon name="message" /> Message
+        </Link>
       </div>
       <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <LinkButton href={`/jobs/new/?customerId=${c.id}`} icon="plus">

@@ -45,7 +45,7 @@ export function LineItemsEditor({
         {lines.map((l, i) => (
           <div key={l.id} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-3" data-testid="line-item">
             <div className="mb-2 flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white">{i + 1}</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-electric-100 text-xs font-bold text-electric-700">{i + 1}</span>
               <Select
                 aria-label="Line type"
                 className="!w-auto !py-2 text-sm"
@@ -103,7 +103,7 @@ export function LineItemsEditor({
               <MoneyInput aria-label="Unit price" value={l.unit_price} onChange={(v) => update(l.id, { unit_price: v })} />
             </div>
             <div className="mt-2 text-right text-sm text-slate-500">
-              Line total <span className="tabular font-semibold text-navy-900">{money(lineTotal(l))}</span>
+              Line total <span className="tabular font-semibold text-ink">{money(lineTotal(l))}</span>
             </div>
           </div>
         ))}
@@ -150,7 +150,7 @@ function ServicePicker({ open, onClose, onPick }: { open: boolean; onClose: () =
         {list.map((s) => (
           <button key={s.id} type="button" onClick={() => onPick(s)} className="flex w-full items-center justify-between gap-3 py-3 text-left">
             <span className="min-w-0">
-              <span className="block truncate font-medium text-navy-900">{s.name}</span>
+              <span className="block truncate font-medium text-ink">{s.name}</span>
               <span className="block truncate text-xs capitalize text-slate-500">
                 {s.type} · per {s.unit}
               </span>
@@ -202,7 +202,7 @@ export function TotalsEditor({
 export function TotalsSummary({ doc, className, paid }: { doc: { lines: LineItem[]; discount: Discount; vat_applicable: boolean; vat_rate: number }; className?: string; paid?: number }) {
   const t = docTotals(doc);
   const row = (label: string, v: string, bold?: boolean, testid?: string) => (
-    <div className={cx("flex justify-between py-1", bold && "border-t border-slate-200 pt-2 text-lg font-bold text-navy-900")}>
+    <div className={cx("flex justify-between py-1", bold && "border-t border-slate-200 pt-2 text-lg font-bold text-ink")}>
       <span className={bold ? "" : "text-slate-600"}>{label}</span>
       <span className="tabular" data-testid={testid}>
         {v}

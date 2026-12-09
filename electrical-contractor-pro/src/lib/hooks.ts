@@ -80,3 +80,14 @@ export function useToday(): string {
   }, []);
   return t;
 }
+
+/** Every business table at once (undefined while loading). Used by the dashboard, activity and alerts. */
+export function useBizData(): import("./insights").BizData | undefined {
+  return useLiveQuery(async () => {
+    const all = async (t: SyncTable) => (await tbl(t).toArray()).filter((r: BaseRecord) => !r.deleted_at);
+    const [customers, jobs, quotes, invoices, payments, expenses, documents, messages, suppliers] = await Promise.all(
+      (["customers", "jobs", "quotes", "invoices", "payments", "expenses", "documents", "messages", "suppliers"] as SyncTable[]).map(all),
+    );
+    return { customers, jobs, quotes, invoices, payments, expenses, documents, messages, suppliers } as import("./insights").BizData;
+  }, []);
+}

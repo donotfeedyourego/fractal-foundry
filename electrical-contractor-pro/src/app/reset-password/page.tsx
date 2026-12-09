@@ -20,9 +20,9 @@ export default function ResetPasswordPage() {
     );
   }
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy-900 p-4">
+    <div className="flex min-h-screen items-center justify-center p-4">
       <form
-        className="w-full max-w-sm space-y-4 rounded-3xl bg-white p-6"
+        className="card w-full max-w-sm space-y-4 rounded-[2rem] p-7"
         onSubmit={async (e) => {
           e.preventDefault();
           if (pw !== pw2) return setError("The passwords do not match.");
@@ -37,7 +37,7 @@ export default function ResetPasswordPage() {
           }
         }}
       >
-        <h1 className="text-xl font-bold text-navy-900">Choose a new password</h1>
+        <h1 className="text-xl font-bold text-ink">Choose a new password</h1>
         <Field label="New password" htmlFor="pw">
           <TextInput id="pw" type="password" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="new-password" />
         </Field>

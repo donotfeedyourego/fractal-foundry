@@ -71,14 +71,14 @@ function Inner() {
         </button>
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium text-slate-500">Quotation</div>
-          <h1 className="text-2xl font-bold text-navy-900">{q.quote_number}</h1>
+          <h1 className="text-2xl font-bold text-ink">{q.quote_number}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2">
             <Badge>{status}</Badge>
             <SyncBadge state={q._sync} />
           </div>
         </div>
         {!["Accepted"].includes(q.status) && (
-          <Link href={`/quotes/edit/?id=${q.id}`} aria-label="Edit quotation" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white">
+          <Link href={`/quotes/edit/?id=${q.id}`} aria-label="Edit quotation" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-glass">
             <Icon name="edit" />
           </Link>
         )}
@@ -112,7 +112,7 @@ function Inner() {
           Download
         </Button>
         <a
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-emerald-700"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-glass px-4 font-semibold text-emerald-700"
           href={whatsappLink(c?.phone, message)}
           target="_blank"
           rel="noreferrer"
@@ -121,7 +121,7 @@ function Inner() {
           <Icon name="chat" /> WhatsApp
         </a>
         <a
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 font-semibold text-navy-900"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-glass px-4 font-semibold text-ink"
           href={emailLink(c?.email, `Quotation ${q.quote_number} from ${s.business_name}`, message)}
           onClick={() => void markSent()}
         >

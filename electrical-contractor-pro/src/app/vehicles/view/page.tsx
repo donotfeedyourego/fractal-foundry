@@ -26,7 +26,7 @@ function Inner() {
         subtitle={<Link className="text-electric-600" href={`/customers/view/?id=${v.customer_id}`}>{c?.name}</Link>}
         back={`/customers/view/?id=${v.customer_id}`}
         actions={
-          <Link href={`/vehicles/edit/?id=${v.id}`} aria-label="Edit vehicle" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white">
+          <Link href={`/vehicles/edit/?id=${v.id}`} aria-label="Edit vehicle" className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-glass">
             <Icon name="edit" />
           </Link>
         }
@@ -48,7 +48,7 @@ function Inner() {
           <AttachmentSection entityType="vehicle" entityId={v.id} kind="photo" title="Vehicle photos" />
         </Card>
       </div>
-      <h2 className="mb-2 mt-6 text-lg font-bold text-navy-900">Electrical maintenance history</h2>
+      <h2 className="mb-2 mt-6 text-lg font-bold text-ink">Electrical maintenance history</h2>
       {jobs.length === 0 ? (
         <EmptyState icon="bus" title="No work recorded on this vehicle yet" />
       ) : (

@@ -1,54 +1,322 @@
 @import "tailwindcss";
 
+/*
+  Design system: premium glass.
+  Every screen uses Tailwind colour names (slate, electric, red, ...). Their values are remapped
+  per theme below, so the whole app follows one palette and Night/Day mode is a single switch:
+  <html data-theme="night|day">. Night is the default.
+*/
 @theme {
   --color-navy-950: #0a1224;
   --color-navy-900: #0f1b33;
   --color-navy-800: #172645;
   --color-navy-700: #22355c;
   --color-charcoal: #2b2f36;
-  --color-electric-50: #ecf5ff;
-  --color-electric-100: #d6e9ff;
-  --color-electric-400: #4da3ff;
-  --color-electric-500: #1f7cf0;
-  --color-electric-600: #1663c9;
-  --color-electric-700: #124f9f;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Accent scale (warm amber); real values are set per theme below */
+  --color-electric-50: #fbeee2;
+  --color-electric-100: #f6dcc4;
+  --color-electric-400: #f2a463;
+  --color-electric-500: #df7a37;
+  --color-electric-600: #f0a05e;
+  --color-electric-700: #f5b47d;
+
+  /* Semantic tokens (values per theme below) */
+  --color-ink: var(--ink);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-glass-line: var(--glass-line);
+  --color-champagne: var(--champagne);
+  --color-field: var(--field);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root {
+/* ---------------------------------------------------------------- Night (default) */
+:root,
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #0d0b0a;
+  --ink: #f5f1ea;
+  --glass: rgba(42, 34, 29, 0.52);
+  --glass-strong: rgba(30, 25, 22, 0.86);
+  --glass-line: rgba(232, 200, 150, 0.13);
+  --glass-hi: rgba(255, 244, 228, 0.07);
+  --champagne: #e7c99a;
+  --field: rgba(10, 8, 7, 0.38);
+  --shadow: 0 1px 0 rgba(255, 240, 220, 0.05) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --glow: rgba(214, 128, 62, 0.16);
+
+  --color-white: #ffffff;
+  --color-slate-50: rgba(255, 244, 230, 0.035);
+  --color-slate-100: rgba(255, 244, 230, 0.06);
+  --color-slate-200: rgba(255, 244, 230, 0.09);
+  --color-slate-300: rgba(255, 244, 230, 0.15);
+  --color-slate-400: #8f8a84;
+  --color-slate-500: #aaa59f;
+  --color-slate-600: #c3beb7;
+  --color-slate-700: #d9d4cd;
+  --color-slate-800: #e9e4dd;
+  --color-slate-900: #f5f1ea;
+
+  --color-electric-50: rgba(228, 132, 62, 0.13);
+  --color-electric-100: rgba(228, 132, 62, 0.24);
+  --color-electric-400: #f2a463;
+  --color-electric-500: #df7a37;
+  --color-electric-600: #f0a05e;
+  --color-electric-700: #f5b47d;
+
+  --color-red-50: rgba(214, 94, 84, 0.14);
+  --color-red-200: rgba(214, 94, 84, 0.35);
+  --color-red-400: #e8948b;
+  --color-red-600: #e0776d;
+  --color-red-700: #eb928a;
+  --color-red-800: #f0a8a0;
+
+  --color-emerald-50: rgba(64, 176, 128, 0.14);
+  --color-emerald-400: #6fd3a6;
+  --color-emerald-600: #2f9468;
+  --color-emerald-700: #6fd3a6;
+  --color-emerald-800: #8fdfba;
+
+  --color-amber-50: rgba(232, 172, 72, 0.13);
+  --color-amber-200: rgba(232, 172, 72, 0.3);
+  --color-amber-300: rgba(232, 172, 72, 0.4);
+  --color-amber-400: #f0c070;
+  --color-amber-500: #e0a243;
+  --color-amber-600: #e9b45f;
+  --color-amber-700: #efc077;
+  --color-amber-800: #f3cd8c;
+  --color-amber-900: #f7dcaa;
+
+  --color-violet-50: rgba(170, 140, 220, 0.14);
+  --color-violet-700: #c8b5f0;
+}
+
+/* ---------------------------------------------------------------- Day */
+:root[data-theme="day"] {
   color-scheme: light;
+  --bg: #f1ece5;
+  --ink: #1f1a16;
+  --glass: rgba(255, 252, 247, 0.62);
+  --glass-strong: rgba(255, 252, 247, 0.92);
+  --glass-line: rgba(150, 110, 60, 0.16);
+  --glass-hi: rgba(255, 255, 255, 0.7);
+  --champagne: #9a7442;
+  --field: rgba(255, 255, 255, 0.75);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 18px 40px -20px rgba(80, 50, 20, 0.25), 0 2px 6px rgba(80, 50, 20, 0.06);
+  --glow: rgba(214, 128, 62, 0.12);
+
+  --color-slate-50: rgba(120, 90, 60, 0.04);
+  --color-slate-100: rgba(120, 90, 60, 0.07);
+  --color-slate-200: rgba(120, 90, 60, 0.11);
+  --color-slate-300: rgba(120, 90, 60, 0.2);
+  --color-slate-400: #9a9189;
+  --color-slate-500: #776e66;
+  --color-slate-600: #5f5750;
+  --color-slate-700: #4a433d;
+  --color-slate-800: #332d28;
+  --color-slate-900: #1f1a16;
+
+  --color-electric-50: #fbeee2;
+  --color-electric-100: #f6dcc4;
+  --color-electric-400: #e08a4a;
+  --color-electric-500: #c9642a;
+  --color-electric-600: #b0541d;
+  --color-electric-700: #8f4313;
 }
 
 html,
 body {
-  background: #f3f5f9;
-  color: #1b2230;
+  background: var(--bg);
+  color: var(--ink);
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   overflow-x: clip; /* never allow sideways scrolling on phones */
   padding-bottom: env(safe-area-inset-bottom);
+  min-height: 100dvh;
+}
+
+/* Warm ambient lighting behind the floating panels */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 8% 105%, var(--glow), transparent 60%),
+    radial-gradient(50rem 32rem at 95% -10%, rgba(231, 201, 154, 0.08), transparent 60%),
+    radial-gradient(40rem 30rem at 55% 55%, rgba(120, 80, 50, 0.07), transparent 70%);
 }
 
 @layer components {
-/* Large tap targets for gloved / busy hands on site */
-.input {
-  @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-electric-500 focus:ring-4 focus:ring-electric-100 disabled:bg-slate-100;
+  /* Large tap targets for busy hands on site */
+  .input {
+    @apply block w-full rounded-2xl border border-slate-300 bg-field px-4 py-3 text-base text-ink outline-none transition duration-200 placeholder:text-slate-400 focus:border-electric-500 focus:ring-4 focus:ring-electric-100 disabled:opacity-60;
+  }
+  textarea.input {
+    min-height: 6rem;
+  }
+  select.input {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23a9a59f' stroke-width='2'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 0.85rem center;
+  }
+  select.input option {
+    background: var(--glass-strong);
+    color: var(--ink);
+  }
+
+  /* Frosted glass panel */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+  }
+  .glass-strong {
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    backdrop-filter: blur(28px) saturate(150%);
+  }
+  .card {
+    @apply rounded-3xl;
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    position: relative;
+    /* Cards sit in grids: without this a long line inside a card widens the whole page on a phone. */
+    min-width: 0;
+    animation: rise 0.45s var(--ease-premium) both;
+  }
+  /* Soft amber reflection along the bottom edge of panels */
+  .card::after,
+  .glow-edge::after {
+    content: "";
+    position: absolute;
+    inset: auto 12% -1px 12%;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(231, 168, 100, 0.45), transparent);
+    pointer-events: none;
+  }
+  a.card,
+  button.card {
+    transition: border-color 0.25s, transform 0.25s var(--ease-premium), background 0.25s;
+  }
+  a.card:hover,
+  button.card:hover {
+    border-color: rgba(231, 201, 154, 0.28);
+    background: var(--glass-strong);
+  }
+  .press {
+    transition: transform 0.15s var(--ease-premium);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+  .skeleton {
+    @apply rounded-xl bg-slate-200;
+    background-image: linear-gradient(90deg, transparent, rgba(255, 240, 220, 0.08), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400;
+  }
 }
-textarea.input {
-  min-height: 6rem;
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-select.input {
-  @apply appearance-none bg-no-repeat pr-10;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
-  background-position: right 0.75rem center;
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
-.card {
-  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,27,51,0.06)];
-  /* Cards sit in grids: without this a long line inside a card widens the whole page on a phone. */
-  min-width: 0;
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drawer {
+  from {
+    transform: translateX(-104%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop 0.35s var(--ease-premium) both;
+}
+.animate-slide-in {
+  animation: slide-in 0.22s var(--ease-premium) both;
+}
+.animate-drawer {
+  animation: drawer 0.32s var(--ease-premium) both;
+}
+.animate-sheet {
+  animation: sheet 0.3s var(--ease-premium) both;
+}
+.page-enter {
+  animation: rise 0.4s var(--ease-premium) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .tabular {
@@ -60,5 +328,23 @@ select.input {
 @media print {
   .no-print {
     display: none !important;
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+  80% {
+    transform: rotate(-3deg);
   }
 }
