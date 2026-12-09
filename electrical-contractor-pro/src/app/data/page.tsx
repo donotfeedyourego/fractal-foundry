@@ -10,7 +10,7 @@ import { downloadBlob } from "@/lib/files";
 import { fmtDateTime, todayISO } from "@/lib/format";
 import { cloudEnabled } from "@/lib/supabase";
 import { subscribeSync, syncNow, type SyncStatus } from "@/lib/sync";
-import { addSampleData, hasSampleData, removeSampleData } from "@/lib/sample";
+import { hasSampleData, removeSampleData } from "@/lib/sample";
 import { eraseLocalData } from "@/lib/repo";
 import { can } from "@/lib/auth";
 
@@ -140,46 +140,24 @@ export default function DataPage() {
         <p className="mt-3 text-xs text-slate-500">Spreadsheet exports (Excel / CSV) are under Finance → Reports.</p>
       </Card>
 
-      {owner && (
-        <Card title="Sample data">
+      {owner && sample && (
+        <Card title="Sample records on this device">
           <p className="text-sm text-slate-600">
-            Load a few demonstration customers, jobs, quotes and invoices to try the app. Every sample record is labelled <b>[SAMPLE]</b> and can be removed in one tap. Sample data uses
-            your real document numbers.
+            This device still has practice records labelled <b>[SAMPLE]</b> from an earlier version of the app. Remove them so only your real business information remains.
           </p>
-          {sample ? (
-            <Button
-              variant="danger"
-              className="mt-3 w-full"
-              busy={busy === "sample"}
-              onClick={async () => {
-                setBusy("sample");
-                const n = await removeSampleData();
-                setBusy(null);
-                toast(`Removed ${n} sample records`);
-              }}
-            >
-              Remove sample data
-            </Button>
-          ) : (
-            <Button
-              variant="secondary"
-              className="mt-3 w-full"
-              busy={busy === "sample"}
-              onClick={async () => {
-                setBusy("sample");
-                try {
-                  const n = await addSampleData();
-                  toast(`Added ${n} sample records`);
-                } catch (err) {
-                  toast(err instanceof Error ? err.message : String(err), "error");
-                } finally {
-                  setBusy(null);
-                }
-              }}
-            >
-              Add sample data
-            </Button>
-          )}
+          <Button
+            variant="danger"
+            className="mt-3 w-full"
+            busy={busy === "sample"}
+            onClick={async () => {
+              setBusy("sample");
+              const n = await removeSampleData();
+              setBusy(null);
+              toast(`Removed ${n} sample records`);
+            }}
+          >
+            Remove sample data
+          </Button>
         </Card>
       )}
 

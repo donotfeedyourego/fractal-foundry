@@ -440,18 +440,10 @@ try {
     assert.equal(await page.locator('a[href^="/customers/view/"]').count(), 3);
   });
 
-  await check("sample data is labelled and removable", async () => {
+  await check("no way to add sample data", async () => {
     await page.goto(BASE + "/data/");
-    await page.getByRole("button", { name: "Add sample data" }).click();
-    await page.getByText(/Added \d+ sample records/).waitFor();
-    await page.goto(BASE + "/customers/");
-    await page.getByText("[SAMPLE] Greenfield Primary School").waitFor();
-    await page.goto(BASE + "/data/");
-    await page.getByRole("button", { name: "Remove sample data" }).click();
-    await page.getByText(/Removed \d+ sample records/).waitFor();
-    await page.goto(BASE + "/customers/");
-    await page.waitForTimeout(300);
-    assert.equal(await page.getByText("[SAMPLE]").count(), 0);
+    await page.getByRole("heading", { name: /Data/ }).first().waitFor();
+    assert.equal(await page.getByRole("button", { name: /sample/i }).count(), 0);
   });
 
   await check("works offline after first load (service worker)", async () => {
