@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Card, PageHeader, SearchBox } from "@/components/ui";
 import { Icon, type IconName } from "@/components/Icon";
 import { useSettings } from "@/lib/hooks";
+import { InstallApp } from "@/components/InstallApp";
 
 const GUIDES: { href: string; icon: IconName; title: string; body: string }[] = [
   { href: "/customers/edit/", icon: "users", title: "1. Add your clients", body: "Schools, bus companies, homes and businesses. Save contact people, site access notes and PO numbers." },
@@ -68,6 +69,7 @@ export default function HelpPage() {
   return (
     <div>
       <PageHeader title="Help & Support" subtitle="Getting the most out of your business workspace" />
+      <InstallApp className="mb-4" />
       <Card title="Getting started" className="mb-4">
         <div className="grid gap-2 sm:grid-cols-2">
           {GUIDES.map((g) => (

@@ -15,6 +15,7 @@ import {
 } from "@/lib/auth";
 import { cloudEnabled } from "@/lib/supabase";
 import { BrandMark } from "@/components/BrandMark";
+import { InstallApp } from "@/components/InstallApp";
 import { DEMO } from "@/lib/deploy";
 import { ensureDemo } from "@/lib/demo";
 
@@ -181,6 +182,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <div className="text-sm text-slate-500">Business management workspace</div>
         </div>
       </div>
+      <InstallApp className="mb-4 w-full max-w-sm" />
       <div className="card w-full max-w-sm rounded-[2rem] p-7">{children}</div>
       <p className="mt-6 max-w-sm text-center text-xs text-slate-400">
         {cloudEnabled ? "Cloud sync enabled. Data is encrypted in transit and access-controlled per business." : "Device mode: data stays on this device. Export regular backups from Settings → Data."}

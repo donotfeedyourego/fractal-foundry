@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { InstallApp } from "@/components/InstallApp";
 import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/ui";
 import { Icon } from "@/components/Icon";
@@ -37,6 +38,7 @@ export default function MorePage() {
           );
         })}
       </div>
+      <InstallApp className="mt-5" />
       <button
         type="button"
         onClick={async () => {
