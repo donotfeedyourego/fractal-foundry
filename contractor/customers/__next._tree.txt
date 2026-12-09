@@ -1,4 +1,4 @@
-:HL["/fractal-foundry/contractor/_next/static/chunks/1ndu49enpwa71.css","style"]
+:HL["/fractal-foundry/contractor/_next/static/chunks/13wovi-0px-lh.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"customers","h":96,"c":"$Q2"}]]
-0:{"b":"IR4MVl0m87SSlUZkblkkt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"wxUrMIkFIWc3McK1Vz4Hj","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
