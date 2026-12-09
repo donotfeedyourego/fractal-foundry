@@ -1,0 +1,52 @@
+{
+  "id": "/fractal-foundry/contractor-pro/",
+  "name": "Electrical Contractor Pro",
+  "short_name": "Contractor Pro",
+  "description": "Jobs, quotes, invoices, expenses and customers for an electrical contracting business.",
+  "start_url": "/fractal-foundry/contractor-pro/",
+  "scope": "/fractal-foundry/contractor-pro/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b0a",
+  "theme_color": "#0d0b0a",
+  "categories": [
+    "business",
+    "productivity",
+    "finance"
+  ],
+  "lang": "en-ZA",
+  "icons": [
+    {
+      "src": "/fractal-foundry/contractor-pro/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/fractal-foundry/contractor-pro/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/fractal-foundry/contractor-pro/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New job",
+      "url": "/fractal-foundry/contractor-pro/jobs/new/"
+    },
+    {
+      "name": "Record expense",
+      "url": "/fractal-foundry/contractor-pro/expenses/edit/"
+    },
+    {
+      "name": "New invoice",
+      "url": "/fractal-foundry/contractor-pro/invoices/edit/"
+    }
+  ]
+}
