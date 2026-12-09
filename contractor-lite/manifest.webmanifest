@@ -1,0 +1,52 @@
+{
+  "id": "/fractal-foundry/contractor-lite/",
+  "name": "Electrical Contractor Pro Lite",
+  "short_name": "Contractor Lite",
+  "description": "Clients, quotations, invoices and payments for an electrical contracting business.",
+  "start_url": "/fractal-foundry/contractor-lite/",
+  "scope": "/fractal-foundry/contractor-lite/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b0a",
+  "theme_color": "#0d0b0a",
+  "categories": [
+    "business",
+    "productivity",
+    "finance"
+  ],
+  "lang": "en-ZA",
+  "icons": [
+    {
+      "src": "/fractal-foundry/contractor-lite/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/fractal-foundry/contractor-lite/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/fractal-foundry/contractor-lite/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New quotation",
+      "url": "/fractal-foundry/contractor-lite/quotes/edit/"
+    },
+    {
+      "name": "New invoice",
+      "url": "/fractal-foundry/contractor-lite/invoices/edit/"
+    },
+    {
+      "name": "New client",
+      "url": "/fractal-foundry/contractor-lite/customers/new/"
+    }
+  ]
+}

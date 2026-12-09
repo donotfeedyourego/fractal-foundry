@@ -1,0 +1,4 @@
+:HL["/fractal-foundry/contractor-lite/_next/static/chunks/40pfi4krxenci.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"data","h":96,"c":"$Q2"}]]
+0:{"b":"XALaUMigyy3ZlQQ989V0e","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
